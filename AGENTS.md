@@ -245,6 +245,10 @@ Postup a jednorazové nastavenie v `Installer/README.md`.
   Zoznamy, stromy a `RichTextBox` s okrajom v návrhu majú vo vlastnom štýle okraj farbou témy ako `ExTextBox`
   (`ExTools.SetBorderColor`), prvok bez okraja ostáva bez neho (obsah panelu `ExDockPanel` dať bez okraja – rám kreslí
   panel); editor kódu má okraj okolo textu aj posuvníkov (`CodeEditorBox.ApplyBorder`).
+  Schéma podľa režimu Windows sa prepína aj za behu: hlavné okno volá v `Load` `SystemTheme.Follow(session, this, obnova)`
+  (obnova ako po uložení nastavení, prepnutie aj `FormUtils.RefreshTheme` všetkých okien robí ToolsCore). Farby, ktoré si
+  časť okna vzala zo schémy sama a `ApplyTheme` ich nezmení (Scintilla, graf, farby buniek, ikony podľa pozadia), obnoví
+  `this.WhenThemeChanged(...)` – nastavovať ich v `Load`, nie v konštruktore, posuvníky aj späť na svetlé.
   `SetFormFont` zapína `AutoSize` len oknám s pevnou veľkosťou – okno s meniteľnou veľkosťou by sa inak nedalo zmenšiť.
   Zakázaný `Label` počíta farbu textu z pozadia (tmavé ešte stmaví) – popis bez vlastného pozadia dostane vo vlastnom štýle
   priehľadné pozadie, zakázaný text je potom sivý v oboch režimoch.

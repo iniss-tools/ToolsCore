@@ -13,13 +13,41 @@ public static partial class FormUtils
 {
     public static void ChangeColorContextMenu(Style style, ContextMenuStrip strip) => ApplyContextMenu(strip, style.ToExTheme());
 
+    // casti okien s vlastnymi farbami podla schemy (WhenThemeChanged)
+    private static event Action? ThemeChanged;
+
     /// <summary>
-    /// Po zmene schemy v nastaveniach ju prevezmu otvorene okna (okrem <paramref name="except" />).
+    /// Po zmene schemy (v nastaveniach alebo podla rezimu Windows) ju prevezmu otvorene okna (okrem
+    /// <paramref name="except" />) aj ich casti s vlastnymi farbami (<see cref="WhenThemeChanged" />).
     /// </summary>
     public static void RefreshTheme(Form? except = null)
     {
         foreach (var form in Application.OpenForms.Cast<Form>().Where(f => f != except).ToList())
             form.ApplyTheme();
+        ThemeChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Nastavi znova farby, ktore prvok vzal zo schemy sam (editor kodu, graf, farby stlpcov) a ktore
+    /// <see cref="ApplyTheme" /> nezmeni, po kazdej zmene schemy za behu (<see cref="RefreshTheme" />). Plati, kym prvok
+    /// nie je zruseny; prvok bez handle (zatvorene okno, este nezobrazena stranka) sa preskoci - farby si ma preto nastavit
+    /// v Load, nie v konstruktore.
+    /// </summary>
+    /// <param name="owner">prvok alebo okno, ktoremu farby patria</param>
+    /// <param name="apply">nastavi farby podla <see cref="GlobSettings.UsingStyle" /></param>
+    public static void WhenThemeChanged(this Control owner, Action apply)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        ArgumentNullException.ThrowIfNull(apply);
+
+        void Handler()
+        {
+            if (!owner.IsDisposed && owner.IsHandleCreated)
+                apply();
+        }
+
+        ThemeChanged += Handler;
+        owner.Disposed += (_, _) => ThemeChanged -= Handler;
     }
 
     /// <summary>

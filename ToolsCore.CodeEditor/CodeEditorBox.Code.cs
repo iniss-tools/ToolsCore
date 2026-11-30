@@ -73,11 +73,10 @@ public partial class CodeEditorBox
         sc.SetAdditionalSelBack(scheme.Highlight.BackColor);
         sc.SetAdditionalSelFore(scheme.Highlight.ForeColor);
         ApplyBorder(style);
-        if (style.DarkScrollBar)
-        {
-            VScrollBarControl.SetTheme(WindowsTheme.DarkExplorer);
-            HScrollBarControl.SetTheme(WindowsTheme.DarkExplorer);
-        }
+        // aj spat na svetle - schema sa moze zmenit za behu (rezim Windows)
+        var scrollTheme = style.DarkScrollBar ? WindowsTheme.DarkExplorer : WindowsTheme.Default;
+        VScrollBarControl.SetTheme(scrollTheme);
+        HScrollBarControl.SetTheme(scrollTheme);
 
         if (_completion is not null)
             ApplyCompletionColors(style);

@@ -34,4 +34,23 @@ public sealed class AppSession<TConfig, TStyle>(TConfig config, Styles<TStyle> s
             GlobSettings.UsingStyle = value;
         }
     } = usingStyle;
+
+    /// <summary>
+    /// Schema podla rezimu Windows, ak sa nim program riadi (volba na stranke Vzhlad): nastavi ju ako pouzivanu.
+    /// Plati ulozena volba - neulozene zmeny v otvorenom okne nastaveni sa prejavia az po ich ulozeni.
+    /// </summary>
+    /// <param name="windowsDark">Windows je v tmavom rezime</param>
+    /// <returns><see langword="true" />, ak sa pouzivana schema zmenila</returns>
+    public bool FollowSystem(bool windowsDark)
+    {
+        if (!Styles.FollowSystem)
+            return false;
+
+        var style = (TStyle)Styles.Current(windowsDark);
+        if (ReferenceEquals(style, UsingStyle))
+            return false;
+
+        UsingStyle = style;
+        return true;
+    }
 }

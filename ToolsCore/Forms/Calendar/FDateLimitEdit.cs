@@ -19,7 +19,7 @@ public partial class FDateLimitEdit : Form
     private bool _needCheckText;
     private bool _textChanging;
 
-    private readonly Style _style;
+    private Style _style;
 
     private FDateLimitEdit(Style style)
     {
@@ -27,6 +27,33 @@ public partial class FDateLimitEdit : Form
         InitializeComponent();
         this.ApplyThemeAndFonts();
         InitColumns();
+        this.WhenThemeChanged(ApplySchemeColors);
+    }
+
+    /// <summary>
+    /// Farby dni po zmene schemy za behu (rezim Windows); soboty, nedele a sviatky maju vlastne farby.
+    /// </summary>
+    private void ApplySchemeColors()
+    {
+        var previous = _style.ControlsColorScheme.Box.BackColor;
+        _style = GlobSettings.UsingStyle;
+        var box = _style.ControlsColorScheme.Box;
+        foreach (DataGridViewColumn column in dgvCalendar.Columns)
+        {
+            column.DefaultCellStyle.BackColor = box.BackColor;
+            column.DefaultCellStyle.ForeColor = box.ForeColor;
+        }
+
+        foreach (DataGridViewRow row in dgvCalendar.Rows)
+        foreach (DataGridViewCell cell in row.Cells)
+        {
+            if (cell.HasStyle && cell.Style.BackColor == previous)
+                cell.Style.BackColor = box.BackColor;
+            if (cell is CalendarCell { Highlighted: true } day)
+                day.HighlightColor = box.ForeColor;
+        }
+
+        dgvCalendar.Invalidate();
     }
 
     /// <summary>
