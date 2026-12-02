@@ -311,6 +311,7 @@ public static partial class FormUtils
             ExThemer.Apply(host.Control, theme);
     }
 
+    // len standardny PropertyGrid - ExPropertyGrid sa styluje sam (IThemeable), panel nastrojov mu da obsluha ToolStrip
     private static void ApplyPropertyGrid(PropertyGrid grid, ExTheme theme)
     {
         ExThemer.KeepDefaults(grid, theme, nameof(grid.BackColor), nameof(grid.ForeColor), nameof(grid.ViewBackColor),
@@ -342,15 +343,6 @@ public static partial class FormUtils
         }
 
         grid.Controls[2].Controls[0].SetDarkScrollBars(theme.DarkScrollBars);
-        if (grid is not ExPropertyGrid ex)
-            return;
-
-        ExThemer.KeepDefaults(ex.InnerToolStrip!, theme, nameof(ToolStrip.Renderer));
-        if (!theme.UseSystemStyle)
-        {
-            ex.InnerToolStrip!.RenderMode = ToolStripRenderMode.Professional;
-            ex.InnerToolStrip.Renderer = new MyMenuRenderer(new MyColorTable(), false);
-        }
     }
 
     private static void ApplyDataGridView(DataGridView dgv, ExTheme theme)
