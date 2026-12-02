@@ -84,23 +84,26 @@ public class ThemeSwitchTests
         parent.DropDownItems.Add("Dieta");
         menu.Items.AddRange([new ToolStripMenuItem("Polozka"), new ToolStripSeparator(), parent]);
 
-        // styl buniek z navrhara a kontextova ponuka z kodu (ako tabulka vlakov GVDEditora)
-        var grid = new DataGridView
-        {
-            Dock = DockStyle.Fill, AutoGenerateColumns = false,
-            DefaultCellStyle = new DataGridViewCellStyle { BackColor = SystemColors.Window, ForeColor = SystemColors.ControlText },
-            ContextMenuStrip = new ContextMenuStrip { Items = { "Pridat", "Zobrazit" } }
-        };
-        grid.Columns.AddRange(new DataGridViewTextBoxColumn { Name = "Text" }, new DataGridViewButtonColumn { Name = "Tlacidlo" },
-            new DataGridViewLinkColumn { Name = "Odkaz" }, new DataGridViewCheckBoxColumn { Name = "Volba" });
-        grid.Rows.Add("a", "b", "c", true);
+        var grid = CreateGrid();
 
         var scroll = new Panel { AutoScroll = true, Size = new Size(100, 100) };
         scroll.Controls.Add(new Label { Text = "Dlhy obsah", Location = new Point(0, 300) });
 
+        // tabulky s farbou textu zdedenou od kontajnera, ktory nastavuje vlastne farby (spravca panelov, rozdelenie) - ako
+        // tabulka vlakov a panel analyzy GVDEditora
+        var dock = new ExDockManager { Dock = DockStyle.Fill };
+        var document = new Panel { Dock = DockStyle.Fill };
+        document.Controls.Add(CreateGrid());
+        dock.Document.Controls.Add(document);
+        var dockPanel = new ExDockPanel("Analyza", "Analyza");
+        var view = new UserControl { Dock = DockStyle.Fill };
+        view.Controls.Add(CreateGrid());
+        dockPanel.Controls.Add(view);
+        dock.AddPanel(dockPanel, ExDockSide.Bottom);
+
         var split = new SplitContainer { Dock = DockStyle.Bottom, Height = 150 };
         split.Panel1.Controls.Add(new TreeView { Dock = DockStyle.Fill, ContextMenuStrip = menu, Nodes = { "Uzol" } });
-        split.Panel2.Controls.Add(new ListBox { Dock = DockStyle.Fill, Items = { "Riadok" } });
+        split.Panel2.Controls.AddRange([new ListBox { Dock = DockStyle.Fill, Items = { "Riadok" } }, CreateGrid()]);
 
         var user = new UserControl { Dock = DockStyle.Right, Width = 200 };
         user.Controls.Add(new ExPropertyGrid { Dock = DockStyle.Fill, SelectedObject = new Button() });
@@ -117,10 +120,34 @@ public class ThemeSwitchTests
             new ExCheckBox { Text = "Volba", Top = 110 }, new RichTextBox { Top = 140, Height = 40 }, new LinkLabel { Text = "Odkaz", Top = 190 },
             new PropertyGrid { Top = 220, Height = 100, SelectedObject = new Label() }]);
 
-        form.Controls.AddRange([grid, scroll, split, user, group, tools, mainMenu, status]);
+        form.Controls.AddRange([dock, grid, scroll, split, user, group, tools, mainMenu, status]);
         form.MainMenuStrip = mainMenu;
         form.CreateControl();
         return form;
+    }
+
+    /// <summary>
+    /// Tabulka so stylom buniek z navrhara a kontextovou ponukou z kodu (ako tabulka vlakov GVDEditora). Styl musi byt
+    /// uplny ako z navrhara - pri chybajucej hodnote vracia <see cref="DataGridView.DefaultCellStyle" /> zakazdym docasnu
+    /// kopiu a tabulka sa sprava inak.
+    /// </summary>
+    private static DataGridView CreateGrid()
+    {
+        var grid = new DataGridView
+        {
+            Dock = DockStyle.Fill, AutoGenerateColumns = false,
+            DefaultCellStyle = new DataGridViewCellStyle
+            {
+                Alignment = DataGridViewContentAlignment.MiddleLeft, BackColor = SystemColors.Window, ForeColor = SystemColors.ControlText,
+                Font = SystemFonts.DefaultFont, SelectionBackColor = SystemColors.Highlight, SelectionForeColor = SystemColors.HighlightText,
+                WrapMode = DataGridViewTriState.False
+            },
+            ContextMenuStrip = new ContextMenuStrip { Items = { "Pridat", "Zobrazit" } }
+        };
+        grid.Columns.AddRange(new DataGridViewTextBoxColumn { Name = "Text" }, new DataGridViewButtonColumn { Name = "Tlacidlo" },
+            new DataGridViewLinkColumn { Name = "Odkaz" }, new DataGridViewCheckBoxColumn { Name = "Volba" });
+        grid.Rows.Add("a", "b", "c", true);
+        return grid;
     }
 
     private static Dictionary<string, string> Dump(Form form)

@@ -107,12 +107,14 @@ public static partial class FormUtils
             if (panel.AutoScroll)
                 panel.SetDarkScrollBars(theme.DarkScrollBars);
         });
+        // kontajnery daju temu najprv obsahu: prvok so zdedenou farbou by ju inak dostal pred svojou temou a zapamatal si ju
+        // ako povodnu (DataGridView ju prepise aj do farby textu buniek - po prepnuti na systemovy styl by ostala)
         ExThemer.Register<SplitContainer>((sc, theme) =>
         {
-            sc.BackColor = theme.PanelBackColor;
-            sc.ForeColor = theme.PanelForeColor;
             ExThemer.Apply(sc.Panel1.Controls, theme);
             ExThemer.Apply(sc.Panel2.Controls, theme);
+            sc.BackColor = theme.PanelBackColor;
+            sc.ForeColor = theme.PanelForeColor;
         });
         ExThemer.Register<RichTextBox>((tb, theme) =>
         {

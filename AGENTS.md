@@ -240,7 +240,9 @@ Postup a jednorazové nastavenie v `Installer/README.md`.
   operácie `async` + `Task.Run` + `IProgress<T>`, nie BackgroundWorker.
 - Téma: Ex* prvky implementujú `IThemeable` (ExControls `Theming/`: `ExTheme`, `ExThemer`); štandardné prvky
   WinForms štýluje ToolsCore obsluhami v `FormUtils.RegisterThemeHandlers` (`Style.ToExTheme()`). Nový Ex* prvok =
-  `ApplyTheme`, nový štandardný typ = `ExThemer.Register<T>`, nie nová vetva `switch`. Roh medzi posuvníkmi
+  `ApplyTheme`, nový štandardný typ = `ExThemer.Register<T>`, nie nová vetva `switch`. Kontajner dá tému najprv obsahu
+  a až potom nastaví vlastné farby – `DataGridView` so zdedenou farbou textu ju prepíše do štýlu buniek a `KeepDefaults`
+  by si ju zapamätal ako pôvodnú (po prepnutí na svetlú schému by texty ostali biele). Roh medzi posuvníkmi
   `DataGridView` kreslí tabuľka systémovou farbou – pri tmavých posuvníkoch ho prekreslí `Tools/GridScrollCorner`.
   Zoznamy, stromy a `RichTextBox` s okrajom v návrhu majú vo vlastnom štýle okraj farbou témy ako `ExTextBox`
   (`ExTools.SetBorderColor`), prvok bez okraja ostáva bez neho (obsah panelu `ExDockPanel` dať bez okraja – rám kreslí
