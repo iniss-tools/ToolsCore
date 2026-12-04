@@ -26,6 +26,7 @@ public partial class KeymapPage : UserControl
     {
         InitializeComponent();
         OwnerDrawnTree.SelectOnRowClick(tvCommands);
+        tvCommands.HandleCreated += (_, _) => KeepTopWhileHidden();
         // tema prefarbi popis farbou popisov a az potom pozadie panela - upozornenie sa po oboch vrati
         lConflict.ForeColorChanged += (_, _) => RefreshConflictColor();
         pDetail.BackColorChanged += (_, _) => RefreshConflictColor();
@@ -88,9 +89,34 @@ public partial class KeymapPage : UserControl
             }
 
         tvCommands.SelectedNode = FindNode(tvCommands.Nodes, selectId) ?? FirstCommandNode(tvCommands.Nodes);
-        tvCommands.SelectedNode?.EnsureVisible();
+        if (tvCommands.Visible)
+            ScrollToSelection();
+        else
+            KeepTopWhileHidden();
         tvCommands.EndUpdate();
         UpdateDetail();
+    }
+
+    // najprv na zaciatok stromu a potom len o tolko, aby bol vybrany prikaz vidno - nadpisy okna a ponuky nad nim
+    // ostanu viditelne (samotny EnsureVisible v malom strome posunie prikaz navrch)
+    private void ScrollToSelection()
+    {
+        if (tvCommands.SelectedNode is not { } selected)
+            return;
+
+        selected.EnsureVisible();
+        tvCommands.TopNode = tvCommands.Nodes[0];
+        selected.EnsureVisible();
+    }
+
+    // okno nastaveni plni stranku pri nacitani, ked je skryta a strom ma este velkost z navrhu (aj nulovu) - vyber
+    // prikazu by ho posunul navrch a po zobrazeni by nadpisy nad nim ostali skryte; skryty strom preto ostava na
+    // zaciatku a prvy prikaz pod nadpismi je po zobrazeni vidno (neskorsi posun uz zobrazeneho stromu v kompozitnom
+    // okne nechal cast stromu nedokreslenu)
+    private void KeepTopWhileHidden()
+    {
+        if (!tvCommands.Visible && tvCommands.IsHandleCreated && tvCommands.Nodes.Count > 0)
+            tvCommands.TopNode = tvCommands.Nodes[0];
     }
 
     // uzol prejde filtrom, ak mu zodpoveda sam alebo niektory potomok; skupina zodpovedajuca nazvom ukaze vsetky prikazy
