@@ -234,7 +234,9 @@ Postup a jednorazové nastavenie v `Installer/README.md`.
   `InitializeComponent`, `AutoGenerateColumns = false` v konštruktore. VS s otvoreným súborom ho pri uložení
   prepíše – upozorniť používateľa.
 - Príkazy hlavných okien (GVDEditor, RawBankEditor, ElenFontEditor) idú cez `CommandSet`/`AppCommand`: katalóg
-  `GvdCommands`/`RbeCommands`/`EfeCommands` (ID = názov prvku skratky v config.xml, nemeniť; skratky v `ShortcutMap`),
+  `GvdCommands`/`RbeCommands`/`EfeCommands` (ID = názov prvku skratky v config.xml, nemeniť; skratky v `ShortcutMap`;
+  text príkazu vždy zo `Resources`, nikdy identifikátor – okno nastavení bez hlavného okna ho ukáže; spoločné príkazy
+  Pomocníka `Commands/HelpCommands`),
   tlačidlo aj položku ponuky naviazať v `CreateCommands` cez `Bind` (prepínače s `CheckOnClick` cez `BindState`),
   povolenie len cez `CanExecute` + `UpdateCommandStates()`, nie `xxx.Enabled =` ani nové `_Click` páry. Dlhé
   operácie `async` + `Task.Run` + `IProgress<T>`, nie BackgroundWorker.

@@ -213,6 +213,21 @@ Nainštalovaná verzia: {1}</value>
   <data name="Keymap_Invalid" xml:space="preserve">
     <value>{0} nie je platná skratka. Použite Ctrl alebo Alt s klávesom alebo funkčný kláves.</value>
   </data>
+  <data name="Cmd_InfoApp" xml:space="preserve">
+    <value>O programe</value>
+  </data>
+  <data name="Cmd_CheckUpdates" xml:space="preserve">
+    <value>Skontrolovať aktualizácie</value>
+  </data>
+  <data name="Cmd_ShowLogs" xml:space="preserve">
+    <value>Otvoriť priečinok s logmi</value>
+  </data>
+  <data name="Cmd_ReportBug" xml:space="preserve">
+    <value>Nahlásiť chybu</value>
+  </data>
+  <data name="Cmd_SuggestFeature" xml:space="preserve">
+    <value>Navrhnúť funkciu</value>
+  </data>
   <data name="Fonts_Preview" xml:space="preserve">
     <value>Kŕdeľ šťastných ďatľov učí pri ústí Váhu mĺkveho koňa. 0123456789</value>
   </data>

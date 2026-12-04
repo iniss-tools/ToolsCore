@@ -322,6 +322,51 @@ namespace ToolsCore.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to O programe.
+        /// </summary>
+        internal static string Cmd_InfoApp {
+            get {
+                return ResourceManager.GetString("Cmd_InfoApp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skontrolovať aktualizácie.
+        /// </summary>
+        internal static string Cmd_CheckUpdates {
+            get {
+                return ResourceManager.GetString("Cmd_CheckUpdates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Otvoriť priečinok s logmi.
+        /// </summary>
+        internal static string Cmd_ShowLogs {
+            get {
+                return ResourceManager.GetString("Cmd_ShowLogs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nahlásiť chybu.
+        /// </summary>
+        internal static string Cmd_ReportBug {
+            get {
+                return ResourceManager.GetString("Cmd_ReportBug", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Navrhnúť funkciu.
+        /// </summary>
+        internal static string Cmd_SuggestFeature {
+            get {
+                return ResourceManager.GetString("Cmd_SuggestFeature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Kŕdeľ šťastných ďatľov učí pri ústí Váhu mĺkveho koňa. 0123456789.
         /// </summary>
         internal static string Fonts_Preview {

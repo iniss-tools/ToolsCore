@@ -5,7 +5,8 @@ namespace ToolsCore.Commands;
 /// klavesovych skratiek a predvolena skratka.
 /// </summary>
 /// <param name="Id">Identifikator prikazu, pouzity aj ako nazov XML prvku skratky.</param>
-/// <param name="Text">Nazov prikazu v nastaveniach skratiek, ak prikaz nema polozku v ponuke okna.</param>
+/// <param name="Text">Nazov prikazu v jazyku programu (nikdy identifikator): strom skratiek ho ukaze, ked prikaz nema
+/// polozku v ponuke okna alebo okno nastaveni nedostane prikazy hlavneho okna; podla neho sa aj hlada.</param>
 /// <param name="DefaultKeys">Predvolena klavesova skratka.</param>
 /// <param name="Group">Skupina v strome skratiek pre prikaz bez polozky v hlavnej ponuke (napr. kontextova ponuka
 /// zoznamu); <see langword="null" /> = priamo pod oknom.</param>
