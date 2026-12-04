@@ -26,6 +26,9 @@ public sealed class ControlsColorScheme
     /// <summary>Zvyraznenie vybranej polozky a aktivneho prvku.</summary>
     public ColorSetting Highlight { get; } = new();
 
+    /// <summary>Akcent prvkov vo vzhladoch Windows 10 a 11 (pozadie) a znacka na nom (popredie).</summary>
+    public ColorSetting Accent { get; } = new();
+
     /// <summary>Stavovy riadok hlavneho okna.</summary>
     public ColorSetting StatusBar { get; } = new();
 }

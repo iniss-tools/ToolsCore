@@ -9,48 +9,64 @@ public static partial class FormUtils
 {
     private sealed class MyColorTable : ProfessionalColorTable
     {
-        public override Color MenuItemSelected => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
+        // zvyraznenie ako systemovy vzhlad (ProfessionalColorTable zo systemovych farieb): nadych farby zvyraznenia na farbe
+        // boxu - pod mysou 30 %, stlacene 50 % - s ramom farbou zvyraznenia, text polozky ostava
+        private static Color Box => GlobSettings.UsingStyle.ControlsColorScheme.Box.BackColor;
+        private static Color Edge => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
+        private static Color Hover => Blend(Box, Edge, 0.3);
+        private static Color Down => Blend(Box, Edge, 0.5);
+
+        public override Color MenuItemSelected => Hover;
         public override Color MenuBorder => GlobSettings.UsingStyle.ControlsColorScheme.Border.ForeColor;
         public override Color ToolStripBorder => GlobSettings.UsingStyle.ControlsColorScheme.Border.ForeColor;
         public override Color SeparatorDark => GlobSettings.UsingStyle.ControlsColorScheme.Border.ForeColor;
         public override Color SeparatorLight => Color.Transparent;
-        public override Color MenuItemBorder => GlobSettings.UsingStyle.ControlsColorScheme.Border.ForeColor;
+        public override Color MenuItemBorder => Edge;
         public override Color GripDark => GlobSettings.UsingStyle.ControlsColorScheme.Border.ForeColor;
         public override Color GripLight => Color.Transparent;
         public override Color MenuStripGradientBegin => GlobSettings.UsingStyle.ControlsColorScheme.Border.ForeColor;
         public override Color MenuStripGradientEnd => GlobSettings.UsingStyle.ControlsColorScheme.Border.ForeColor;
 
-        public override Color ToolStripDropDownBackground => GlobSettings.UsingStyle.ControlsColorScheme.Panel.BackColor;
+        // rozbalena ponuka je zoznam - farba boxu (vo svetlej scheme biela ako vo Windows)
+        public override Color ToolStripDropDownBackground => GlobSettings.UsingStyle.ControlsColorScheme.Box.BackColor;
         public override Color ToolStripGradientBegin => GlobSettings.UsingStyle.ControlsColorScheme.Panel.BackColor;
         public override Color ToolStripGradientEnd => GlobSettings.UsingStyle.ControlsColorScheme.Panel.BackColor;
         public override Color ToolStripGradientMiddle => GlobSettings.UsingStyle.ControlsColorScheme.Panel.BackColor;
 
-        public override Color MenuItemSelectedGradientBegin => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
-        public override Color MenuItemSelectedGradientEnd => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
+        public override Color MenuItemSelectedGradientBegin => Hover;
+        public override Color MenuItemSelectedGradientEnd => Hover;
 
-        public override Color MenuItemPressedGradientBegin => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
-        public override Color MenuItemPressedGradientEnd => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
+        // polozka menu s otvorenou ponukou sa spoji s ponukou - farba ponuky s jej ramom (MenuBorder)
+        public override Color MenuItemPressedGradientBegin => Box;
+        public override Color MenuItemPressedGradientMiddle => Box;
+        public override Color MenuItemPressedGradientEnd => Box;
 
-        public override Color ImageMarginGradientBegin => GlobSettings.UsingStyle.ControlsColorScheme.Panel.BackColor;
-        public override Color ImageMarginGradientEnd => GlobSettings.UsingStyle.ControlsColorScheme.Panel.BackColor;
-        public override Color ImageMarginGradientMiddle => GlobSettings.UsingStyle.ControlsColorScheme.Panel.BackColor;
+        public override Color ImageMarginGradientBegin => GlobSettings.UsingStyle.ControlsColorScheme.Box.BackColor;
+        public override Color ImageMarginGradientEnd => GlobSettings.UsingStyle.ControlsColorScheme.Box.BackColor;
+        public override Color ImageMarginGradientMiddle => GlobSettings.UsingStyle.ControlsColorScheme.Box.BackColor;
 
-        public override Color ButtonSelectedHighlight => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
-        public override Color ButtonSelectedHighlightBorder => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
+        public override Color ButtonSelectedHighlight => Hover;
+        public override Color ButtonSelectedHighlightBorder => Edge;
 
-        public override Color ButtonSelectedGradientBegin => ControlPaint.Light(GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor);
-        public override Color ButtonSelectedGradientEnd => ControlPaint.Light(GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor);
-        public override Color ButtonSelectedGradientMiddle => ControlPaint.Light(GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor);
-        public override Color ButtonSelectedBorder => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
+        public override Color ButtonSelectedGradientBegin => Hover;
+        public override Color ButtonSelectedGradientEnd => Hover;
+        public override Color ButtonSelectedGradientMiddle => Hover;
+        public override Color ButtonSelectedBorder => Edge;
 
-        public override Color ButtonPressedGradientBegin => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
-        public override Color ButtonPressedGradientEnd => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
-        public override Color ButtonPressedGradientMiddle => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
-        public override Color ButtonPressedBorder => Color.Transparent;
+        public override Color ButtonPressedHighlight => Down;
+        public override Color ButtonPressedHighlightBorder => Edge;
+        public override Color ButtonPressedGradientBegin => Down;
+        public override Color ButtonPressedGradientEnd => Down;
+        public override Color ButtonPressedGradientMiddle => Down;
+        public override Color ButtonPressedBorder => Edge;
 
-        public override Color CheckBackground => GlobSettings.UsingStyle.ControlsColorScheme.Panel.BackColor;
-        public override Color CheckSelectedBackground => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
-        public override Color CheckPressedBackground => GlobSettings.UsingStyle.ControlsColorScheme.Highlight.BackColor;
+        // zapnute tlacidlo (CheckOnClick) - inak systemova B5D7F3 aj v tmavej scheme
+        public override Color ButtonCheckedHighlight => Hover;
+        public override Color ButtonCheckedHighlightBorder => Edge;
+
+        public override Color CheckBackground => Hover;
+        public override Color CheckSelectedBackground => Down;
+        public override Color CheckPressedBackground => Down;
     }
 
     public class LightColorTable : ProfessionalColorTable
@@ -70,7 +86,8 @@ public static partial class FormUtils
 
         protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
         {
-            if (WithBorder)
+            // rozbalena ponuka ma ram vzdy - polozka menu s otvorenou ponukou ma ram farbou MenuBorder a nadvazuje na nu
+            if (WithBorder || e.ToolStrip is ToolStripDropDown)
             {
                 base.OnRenderToolStripBorder(e);
             }
@@ -116,7 +133,9 @@ public static partial class FormUtils
         protected override void OnRenderArrow(ToolStripArrowRenderEventArgs e)
         {
             if (e.Item?.Enabled == true)
+            {
                 e.ArrowColor = GlobSettings.UsingStyle.ControlsColorScheme.Button.ForeColor;
+            }
 
             base.OnRenderArrow(e);
         }
@@ -147,19 +166,42 @@ public static partial class FormUtils
 
         protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
         {
-            var bitmap = new Bitmap(e.Image!);
+            RenderCheckBackground(e);
 
-            // Set the image attribute's color mappings
+            using var bitmap = new Bitmap(e.Image!);
+
+            // znacka farbou znacky schemy
             var colorMap = new ColorMap[1];
             colorMap[0] = new ColorMap
             {
                 OldColor = Color.FromArgb(4, 2, 4),
                 NewColor = GlobSettings.UsingStyle.ControlsColorScheme.Mark.ForeColor
             };
-            var attr = new ImageAttributes();
+            using var attr = new ImageAttributes();
             attr.SetRemapTable(colorMap);
 
             e.Graphics.DrawImage(bitmap, e.ImageRectangle, 0, 0, e.ImageRectangle.Width, e.ImageRectangle.Height, GraphicsUnit.Pixel, attr);
+        }
+
+        /// <summary>
+        /// Podklad znacky ako ToolStripProfessionalRenderer (ten ho kresli v OnRenderItemCheck, ktoru tu nahradza prefarbenie
+        /// znacky): obdlznik okolo znacky farbou CheckBackground, pod mysou CheckSelectedBackground, stlacene
+        /// CheckPressedBackground, s ramom ButtonSelectedBorder.
+        /// </summary>
+        private void RenderCheckBackground(ToolStripItemImageRenderEventArgs e)
+        {
+            var image = e.ImageRectangle;
+            // pri 96 DPI cez celu vysku polozky (bez bodu hore a dole), inak len okolo znacky
+            var bounds = (e.ToolStrip?.DeviceDpi ?? 96) == 96
+                ? new Rectangle(image.Left - 2, 1, image.Width + 4, e.Item.Height - 2)
+                : new Rectangle(image.Left - 2, (e.Item.Height - image.Height) / 2 - 1, image.Width + 4, image.Height + 2);
+            var back = e.Item.Pressed ? ColorTable.CheckPressedBackground
+                : e.Item.Selected ? ColorTable.CheckSelectedBackground
+                : ColorTable.CheckBackground;
+            using (var brush = new SolidBrush(back))
+                e.Graphics.FillRectangle(brush, bounds);
+            using var pen = new Pen(ColorTable.ButtonSelectedBorder);
+            e.Graphics.DrawRectangle(pen, bounds.X, bounds.Y, bounds.Width - 1, bounds.Height - 1);
         }
     }
 }

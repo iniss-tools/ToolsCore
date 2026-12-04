@@ -78,6 +78,8 @@ namespace ToolsCore.Forms
             lStyle = new Label();
             cbStyle = new ExComboBox();
             cboxShowToolbar = new ExCheckBox();
+            lControlsLook = new Label();
+            cbControlsLook = new ExComboBox();
             appLanguageBindingSource = new BindingSource(components);
             panelBottom.SuspendLayout();
             ((ISupportInitialize)optionsView).BeginInit();
@@ -390,6 +392,8 @@ namespace ToolsCore.Forms
             //
             resources.ApplyResources(gbAppearance, "gbAppearance");
             gbAppearance.Controls.Add(cboxShowToolbar);
+            gbAppearance.Controls.Add(cbControlsLook);
+            gbAppearance.Controls.Add(lControlsLook);
             gbAppearance.Controls.Add(cbDarkScheme);
             gbAppearance.Controls.Add(lDarkScheme);
             gbAppearance.Controls.Add(cbLightScheme);
@@ -471,6 +475,23 @@ namespace ToolsCore.Forms
             cboxShowToolbar.HighlightColor = SystemColors.Highlight;
             cboxShowToolbar.Margin = new Padding(4, 3, 4, 3);
             cboxShowToolbar.Name = "cboxShowToolbar";
+            //
+            // lControlsLook
+            //
+            resources.ApplyResources(lControlsLook, "lControlsLook");
+            lControlsLook.Margin = new Padding(4, 0, 4, 0);
+            lControlsLook.Name = "lControlsLook";
+            //
+            // cbControlsLook
+            //
+            cbControlsLook.DropDownSelectedRowBackColor = SystemColors.Highlight;
+            cbControlsLook.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbControlsLook.FormattingEnabled = true;
+            resources.ApplyResources(cbControlsLook, "cbControlsLook");
+            cbControlsLook.Margin = new Padding(4, 3, 4, 3);
+            cbControlsLook.Name = "cbControlsLook";
+            cbControlsLook.UseDarkScrollBar = false;
+            cbControlsLook.SelectionChangeCommitted += CbControlsLook_SelectionChangeCommitted;
             // 
             // appLanguageBindingSource
             // 
@@ -550,6 +571,8 @@ namespace ToolsCore.Forms
         private Label lStyle;
         private ExComboBox cbStyle;
         private ExCheckBox cboxShowToolbar;
+        private Label lControlsLook;
+        private ExComboBox cbControlsLook;
         private ExCheckBox cboxReopenLast;
         private BindingSource configBindingSource;
     }

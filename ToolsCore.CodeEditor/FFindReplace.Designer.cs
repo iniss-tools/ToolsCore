@@ -86,7 +86,6 @@ namespace ToolsCore.CodeEditor
             tableLayoutPanel1.SetColumnSpan(tabControl, 2);
             tabControl.Controls.Add(tabPage1);
             tabControl.Controls.Add(tabPage2);
-            tabControl.DefaultStyle = true;
             resources.ApplyResources(tabControl, "tabControl");
             tabControl.HeaderBackColor = SystemColors.Control;
             tabControl.HeaderForeColor = Color.Black;
@@ -146,7 +145,6 @@ namespace ToolsCore.CodeEditor
             // bFindOrReplace
             // 
             resources.ApplyResources(bFindOrReplace, "bFindOrReplace");
-            bFindOrReplace.DefaultStyle = true;
             bFindOrReplace.Margin = new Padding(2);
             bFindOrReplace.Name = "bFindOrReplace";
             bFindOrReplace.UseVisualStyleBackColor = true;
@@ -155,7 +153,6 @@ namespace ToolsCore.CodeEditor
             // bCountOrReplaceAll
             // 
             resources.ApplyResources(bCountOrReplaceAll, "bCountOrReplaceAll");
-            bCountOrReplaceAll.DefaultStyle = true;
             bCountOrReplaceAll.Margin = new Padding(2);
             bCountOrReplaceAll.Name = "bCountOrReplaceAll";
             bCountOrReplaceAll.UseVisualStyleBackColor = true;
@@ -164,7 +161,6 @@ namespace ToolsCore.CodeEditor
             // bFindClose
             // 
             resources.ApplyResources(bFindClose, "bFindClose");
-            bFindClose.DefaultStyle = true;
             bFindClose.Margin = new Padding(2);
             bFindClose.Name = "bFindClose";
             bFindClose.UseVisualStyleBackColor = true;
@@ -189,7 +185,6 @@ namespace ToolsCore.CodeEditor
             cboxSearchingCyclic.BoxBackColor = Color.White;
             cboxSearchingCyclic.Checked = true;
             cboxSearchingCyclic.CheckState = CheckState.Checked;
-            cboxSearchingCyclic.DefaultStyle = true;
             cboxSearchingCyclic.DisabledForeColor = Color.DimGray;
             cboxSearchingCyclic.HighlightColor = SystemColors.Highlight;
             cboxSearchingCyclic.Margin = new Padding(2);
@@ -202,7 +197,6 @@ namespace ToolsCore.CodeEditor
             resources.ApplyResources(cboxSearchingCaseSensitive, "cboxSearchingCaseSensitive");
             cboxSearchingCaseSensitive.BorderColor = Color.Black;
             cboxSearchingCaseSensitive.BoxBackColor = Color.White;
-            cboxSearchingCaseSensitive.DefaultStyle = true;
             cboxSearchingCaseSensitive.DisabledForeColor = Color.DimGray;
             cboxSearchingCaseSensitive.HighlightColor = SystemColors.Highlight;
             cboxSearchingCaseSensitive.Margin = new Padding(2);
@@ -215,7 +209,6 @@ namespace ToolsCore.CodeEditor
             resources.ApplyResources(cboxSearchingWholeWord, "cboxSearchingWholeWord");
             cboxSearchingWholeWord.BorderColor = Color.Black;
             cboxSearchingWholeWord.BoxBackColor = Color.White;
-            cboxSearchingWholeWord.DefaultStyle = true;
             cboxSearchingWholeWord.DisabledForeColor = Color.DimGray;
             cboxSearchingWholeWord.HighlightColor = SystemColors.Highlight;
             cboxSearchingWholeWord.Margin = new Padding(2);
@@ -228,7 +221,6 @@ namespace ToolsCore.CodeEditor
             resources.ApplyResources(cboxBackSearching, "cboxBackSearching");
             cboxBackSearching.BorderColor = Color.Black;
             cboxBackSearching.BoxBackColor = Color.White;
-            cboxBackSearching.DefaultStyle = true;
             cboxBackSearching.DisabledForeColor = Color.DimGray;
             cboxBackSearching.HighlightColor = SystemColors.Highlight;
             cboxBackSearching.Margin = new Padding(2);
@@ -248,7 +240,6 @@ namespace ToolsCore.CodeEditor
             // 
             // cbReplace
             // 
-            cbReplace.DefaultStyle = true;
             resources.ApplyResources(cbReplace, "cbReplace");
             cbReplace.DropDownBackColor = Color.White;
             cbReplace.DropDownSelectedRowBackColor = SystemColors.Highlight;
@@ -292,7 +283,6 @@ namespace ToolsCore.CodeEditor
             // 
             // cbFind
             // 
-            cbFind.DefaultStyle = true;
             resources.ApplyResources(cbFind, "cbFind");
             cbFind.DropDownBackColor = Color.White;
             cbFind.DropDownSelectedRowBackColor = SystemColors.Highlight;
@@ -370,7 +360,6 @@ namespace ToolsCore.CodeEditor
             exGroupBox1.BorderThickness = 1;
             exGroupBox1.Controls.Add(rbRegExSearching);
             exGroupBox1.Controls.Add(rbNormalSearching);
-            exGroupBox1.DefaultStyle = true;
             exGroupBox1.DisabledForeColor = SystemColors.GrayText;
             resources.ApplyResources(exGroupBox1, "exGroupBox1");
             exGroupBox1.Margin = new Padding(2);
@@ -383,7 +372,6 @@ namespace ToolsCore.CodeEditor
             resources.ApplyResources(rbRegExSearching, "rbRegExSearching");
             rbRegExSearching.BorderColor = Color.Black;
             rbRegExSearching.BoxBackColor = Color.White;
-            rbRegExSearching.DefaultStyle = true;
             rbRegExSearching.DisabledForeColor = Color.DimGray;
             rbRegExSearching.HighlightColor = SystemColors.Highlight;
             rbRegExSearching.Margin = new Padding(2);
@@ -398,7 +386,6 @@ namespace ToolsCore.CodeEditor
             rbNormalSearching.BorderColor = Color.Black;
             rbNormalSearching.BoxBackColor = Color.White;
             rbNormalSearching.Checked = true;
-            rbNormalSearching.DefaultStyle = true;
             rbNormalSearching.DisabledForeColor = Color.DimGray;
             rbNormalSearching.HighlightColor = SystemColors.Highlight;
             rbNormalSearching.Margin = new Padding(2);
@@ -416,7 +403,6 @@ namespace ToolsCore.CodeEditor
             exGroupBox2.Controls.Add(rbTransAlways);
             exGroupBox2.Controls.Add(rbTransOnlyOnFocusLost);
             exGroupBox2.Controls.Add(barTransparency);
-            exGroupBox2.DefaultStyle = true;
             exGroupBox2.DisabledForeColor = SystemColors.GrayText;
             resources.ApplyResources(exGroupBox2, "exGroupBox2");
             exGroupBox2.Margin = new Padding(2);
@@ -429,7 +415,6 @@ namespace ToolsCore.CodeEditor
             resources.ApplyResources(cboxTransparency, "cboxTransparency");
             cboxTransparency.BorderColor = Color.Black;
             cboxTransparency.BoxBackColor = Color.White;
-            cboxTransparency.DefaultStyle = true;
             cboxTransparency.DisabledForeColor = Color.DimGray;
             cboxTransparency.HighlightColor = SystemColors.Highlight;
             cboxTransparency.Margin = new Padding(2);
@@ -443,7 +428,6 @@ namespace ToolsCore.CodeEditor
             resources.ApplyResources(rbTransAlways, "rbTransAlways");
             rbTransAlways.BorderColor = Color.Black;
             rbTransAlways.BoxBackColor = Color.White;
-            rbTransAlways.DefaultStyle = true;
             rbTransAlways.DisabledForeColor = Color.DimGray;
             rbTransAlways.HighlightColor = SystemColors.Highlight;
             rbTransAlways.Margin = new Padding(2);
@@ -457,7 +441,6 @@ namespace ToolsCore.CodeEditor
             rbTransOnlyOnFocusLost.BorderColor = Color.Black;
             rbTransOnlyOnFocusLost.BoxBackColor = Color.White;
             rbTransOnlyOnFocusLost.Checked = true;
-            rbTransOnlyOnFocusLost.DefaultStyle = true;
             rbTransOnlyOnFocusLost.DisabledForeColor = Color.DimGray;
             rbTransOnlyOnFocusLost.HighlightColor = SystemColors.Highlight;
             rbTransOnlyOnFocusLost.Margin = new Padding(2);

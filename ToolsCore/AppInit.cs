@@ -79,6 +79,7 @@ public static class AppInit
         //nacitanie suboru so stylmi STYLES.XML
         var styles = ReadOrReset(PathUtils.CombinePath(configsDir, FileConsts.FileStyles)!, Styles<TS>.ReadData, resetFiles);
         var usingStyle = (TS)styles.Current(SystemTheme.IsDark);
+        GlobSettings.ControlsLook = styles.ControlsLook;
         GlobSettings.UsingStyle = usingStyle;
 
         Application.EnableVisualStyles();
@@ -251,13 +252,11 @@ public static class AppInit
             ForeColor = usingStyle.ControlsColorScheme.Box.ForeColor,
             BackColor = usingStyle.ControlsColorScheme.Box.BackColor,
             FooterBackColor = usingStyle.ControlsColorScheme.Panel.BackColor,
-            DefaultStyle = usingStyle.ControlsDefaultStyle,
+            Look = usingStyle.Look,
             ButtonBackColor = usingStyle.ControlsColorScheme.Button.BackColor,
             ButtonBorderColor = usingStyle.ControlsColorScheme.Border.ForeColor,
             ButtonForeColor = usingStyle.ControlsColorScheme.Button.ForeColor,
-            ButtonBorderSize = 1,
-            ButtonMouseDownColor = usingStyle.ControlsColorScheme.Highlight.BackColor,
-            ButtonMouseOverColor = usingStyle.ControlsColorScheme.Highlight.BackColor,
+            AccentColor = usingStyle.ControlsColorScheme.Accent.BackColor,
             ButtonsFont = config.Fonts.Controls
         };
     }

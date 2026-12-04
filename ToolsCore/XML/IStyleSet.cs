@@ -26,6 +26,11 @@ public interface IStyleSet : IReadOnlyList<Style>
     string DarkScheme { get; set; }
 
     /// <summary>
+    /// Vzhlad ovladacich prvkov.
+    /// </summary>
+    ControlsLook ControlsLook { get; set; }
+
+    /// <summary>
     /// Schema podla nazvu.
     /// </summary>
     Style? Find(string name);

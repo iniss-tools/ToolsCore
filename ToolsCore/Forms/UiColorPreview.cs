@@ -60,10 +60,12 @@ internal sealed class UiColorPreview : Control, IColorPreview
         Area(label, UiColors.Label);
 
         var button = new Rectangle(x, label.Bottom + pad, Width / 5, row + LogicalToDeviceUnits(4));
+        // predvolene tlacidlo s okrajom v akcente ako vo vzhladoch Windows 10 a 11 (okraj ostatnych prvkov ma zoznam)
         Fill(g, button, c.Button.BackColor);
-        Outline(g, button, c.Border.ForeColor);
+        Outline(g, button, c.Accent.BackColor);
+        Outline(g, Rectangle.Inflate(button, -1, -1), c.Accent.BackColor);
         DrawLabel(g, UiColors.Button.Name, button, c.Button.ForeColor, TextFormatFlags.HorizontalCenter);
-        Area(Rectangle.Inflate(button, 2, 2), UiColors.Border);
+        Area(Rectangle.Inflate(button, 2, 2), UiColors.Accent);
         Area(Rectangle.Inflate(button, -2, -2), UiColors.Button);
 
         // zaskrtavacie pole so znackou - velkost a tvar ako systemove pole (13 bodov, tenka vyhladena fajka)

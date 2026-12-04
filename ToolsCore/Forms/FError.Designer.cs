@@ -90,7 +90,6 @@
             //
             resources.ApplyResources(this.rtbDetails, "rtbDetails");
             this.rtbDetails.BorderColor = System.Drawing.Color.DimGray;
-            this.rtbDetails.DefaultStyle = false;
             this.rtbDetails.DisabledBackColor = System.Drawing.SystemColors.Control;
             this.rtbDetails.DisabledBorderColor = System.Drawing.SystemColors.InactiveBorder;
             this.rtbDetails.DisabledForeColor = System.Drawing.SystemColors.GrayText;

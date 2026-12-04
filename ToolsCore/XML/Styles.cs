@@ -36,6 +36,9 @@ public class Styles<T> : IStyleSet where T : Style, new()
     /// <inheritdoc />
     public string DarkScheme { get; set; } = StyleNames.Dark;
 
+    /// <inheritdoc />
+    public ControlsLook ControlsLook { get; set; }
+
     /// <summary>
     /// Prazdny zoznam.
     /// </summary>
@@ -62,6 +65,7 @@ public class Styles<T> : IStyleSet where T : Style, new()
         FollowSystem = original.FollowSystem;
         LightScheme = original.LightScheme;
         DarkScheme = original.DarkScheme;
+        ControlsLook = original.ControlsLook;
     }
 
     /// <summary>
@@ -209,6 +213,8 @@ public class Styles<T> : IStyleSet where T : Style, new()
             new XAttribute("followSystem", FollowSystem ? "true" : "false"),
             new XAttribute("light", LightScheme),
             new XAttribute("dark", DarkScheme));
+        if (ControlsLook != ControlsLook.System)
+            root.Add(new XAttribute("controls", ControlsLookKey(ControlsLook)));
         foreach (var style in StyleList)
         {
             var scheme = new XElement("Scheme", new XAttribute("name", style.Name), new XAttribute("base", style.IsDark ? BaseDark : BaseLight));
@@ -240,7 +246,8 @@ public class Styles<T> : IStyleSet where T : Style, new()
             Active = (string?)root.Attribute("active") ?? StyleNames.Light,
             FollowSystem = (bool?)root.Attribute("followSystem") ?? false,
             LightScheme = (string?)root.Attribute("light") ?? StyleNames.Light,
-            DarkScheme = (string?)root.Attribute("dark") ?? StyleNames.Dark
+            DarkScheme = (string?)root.Attribute("dark") ?? StyleNames.Dark,
+            ControlsLook = ParseControlsLook((string?)root.Attribute("controls"))
         };
         foreach (var scheme in root.Elements("Scheme"))
         {
@@ -301,6 +308,23 @@ public class Styles<T> : IStyleSet where T : Style, new()
             style.Apply();
         return styles;
     }
+
+    // kluce vzhladu prvkov v subore schem (nie nazvy z C#)
+    private static string ControlsLookKey(ControlsLook look) => look switch
+    {
+        ControlsLook.Windows => "windows",
+        ControlsLook.Windows10 => "windows10",
+        ControlsLook.Windows11 => "windows11",
+        _ => "system"
+    };
+
+    private static ControlsLook ParseControlsLook(string? key) => key switch
+    {
+        "windows" => ControlsLook.Windows,
+        "windows10" => ControlsLook.Windows10,
+        "windows11" => ControlsLook.Windows11,
+        _ => ControlsLook.System
+    };
 
     private static SchemeBase LegacyBase(XElement element, string name)
     {

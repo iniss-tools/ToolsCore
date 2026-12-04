@@ -62,6 +62,9 @@
   <data name="NameColorSettings_StatusBar" xml:space="preserve">
     <value>Stavový řádek</value>
   </data>
+  <data name="NameColorSettings_Accent" xml:space="preserve">
+    <value>Akcent (výchozí tlačítko, zaškrtnutí, fokus)</value>
+  </data>
   <data name="NameColorSettings_Button" xml:space="preserve">
     <value>Tlačítko</value>
   </data>

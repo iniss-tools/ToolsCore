@@ -189,6 +189,9 @@
   <data name="lDarkScheme.Text" xml:space="preserve">
     <value>Tmavý režim:</value>
   </data>
+  <data name="lControlsLook.Text" xml:space="preserve">
+    <value>Vzhled prvků:</value>
+  </data>
   <data name="bApply.Text" xml:space="preserve">
     <value>Použít</value>
   </data>

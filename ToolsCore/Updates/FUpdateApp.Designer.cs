@@ -71,7 +71,6 @@ namespace ToolsCore.Updates
             resources.ApplyResources(rtbNotes, "rtbNotes");
             rtbNotes.BorderColor = System.Drawing.Color.DimGray;
             rtbNotes.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            rtbNotes.DefaultStyle = false;
             rtbNotes.DisabledBackColor = System.Drawing.SystemColors.Control;
             rtbNotes.DisabledBorderColor = System.Drawing.SystemColors.InactiveBorder;
             rtbNotes.DisabledForeColor = System.Drawing.SystemColors.GrayText;

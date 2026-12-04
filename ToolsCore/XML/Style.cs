@@ -1,4 +1,5 @@
 ﻿using System.Xml.Linq;
+using ExControls;
 using ToolsCore.Properties;
 
 namespace ToolsCore.XML;
@@ -45,9 +46,21 @@ public class Style
     public bool DarkScrollBar => IsDark;
 
     /// <summary>
-    /// Ovladacie prvky maju systemovy vzhlad (svetla schema), inak ich kresli program farbami schemy.
+    /// Vzhlad prvkov ExControls podla volby <see cref="GlobSettings.ControlsLook" />: systemova volba necha vo svetlej
+    /// scheme kreslit prvky Windows a v tmavej da vzhlad beziacej verzie Windows; ostatne volby platia v oboch schemach.
     /// </summary>
-    public bool ControlsDefaultStyle => !IsDark;
+    public ExLook Look => GlobSettings.ControlsLook switch
+    {
+        ControlsLook.Windows10 => ExLook.Windows10,
+        ControlsLook.Windows11 => ExLook.Windows11,
+        ControlsLook.Windows => ExTools.WindowsLook,
+        _ => IsDark ? ExTools.WindowsLook : ExLook.System
+    };
+
+    /// <summary>
+    /// Ovladacie prvky kresli Windows (<see cref="Look" /> je systemovy), inak ich kresli program farbami schemy.
+    /// </summary>
+    public bool ControlsDefaultStyle => Look == ExLook.System;
 
     /// <summary>
     /// Zabudovana schema (svetla alebo tmava) - neda sa premenovat ani odstranit.

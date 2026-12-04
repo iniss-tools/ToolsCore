@@ -38,7 +38,7 @@ public static class UiColors
 
     /// <summary>Okraje prvkov.</summary>
     public static ColorKey Border { get; } = new("Ui.Border", Category, () => GlobalResources.NameColorSettings_Border,
-        new ColorValue(SystemColors.WindowFrame, Color.Empty), new ColorValue(Color.FromArgb(62, 62, 66), Color.Empty),
+        new ColorValue(Color.FromArgb(171, 173, 179), Color.Empty), new ColorValue(Color.FromArgb(62, 62, 66), Color.Empty),
         ColorParts.Fore, s => s.ControlsColorScheme.Border, "ControlsColorScheme/Border");
 
     /// <summary>Znacka v zaskrtavacich poliach a prepinacoch.</summary>
@@ -51,6 +51,14 @@ public static class UiColors
         new ColorValue(SystemColors.HighlightText, SystemColors.Highlight), new ColorValue(Color.White, Color.FromArgb(0, 120, 215)),
         ColorParts.ForeBack, s => s.ControlsColorScheme.Highlight, "ControlsColorScheme/Highlight");
 
+    /// <summary>
+    /// Akcent prvkov vo vzhladoch Windows 10 a 11 (predvolene tlacidlo, zaskrtnute pole, pole s fokusom) a znacka na nom;
+    /// predvolene akcent prvkov Win32 vo Windows 11 (v tmavom rezime svetly s tmavou znackou).
+    /// </summary>
+    public static ColorKey Accent { get; } = new("Ui.Accent", Category, () => GlobalResources.NameColorSettings_Accent,
+        new ColorValue(Color.White, Color.FromArgb(0, 103, 192)), new ColorValue(Color.Black, Color.FromArgb(96, 205, 255)),
+        ColorParts.ForeBack, s => s.ControlsColorScheme.Accent);
+
     /// <summary>Stavovy riadok hlavneho okna (predvolene ako panel).</summary>
     public static ColorKey StatusBar { get; } = new("Ui.StatusBar", Category, () => GlobalResources.NameColorSettings_StatusBar,
         new ColorValue(SystemColors.ControlText, SystemColors.Control), new ColorValue(Color.White, DarkPanel),
@@ -59,5 +67,5 @@ public static class UiColors
     /// <summary>
     /// Vsetky polozky v poradi stromu na stranke schemy.
     /// </summary>
-    public static IReadOnlyList<ColorKey> Keys { get; } = [Panel, Label, Button, Box, Border, Mark, Highlight, StatusBar];
+    public static IReadOnlyList<ColorKey> Keys { get; } = [Panel, Label, Button, Box, Border, Mark, Highlight, Accent, StatusBar];
 }

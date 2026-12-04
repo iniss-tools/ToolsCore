@@ -58,7 +58,9 @@ public static partial class FormUtils
         var scheme = style.ControlsColorScheme;
         return new ExTheme
         {
-            UseSystemStyle = style.ControlsDefaultStyle,
+            Look = style.Look,
+            AccentColor = scheme.Accent.BackColor,
+            AccentForeColor = scheme.Accent.ForeColor,
             DarkScrollBars = style.DarkScrollBar,
             PanelBackColor = scheme.Panel.BackColor,
             PanelForeColor = scheme.Panel.ForeColor,
@@ -119,7 +121,7 @@ public static partial class FormUtils
         ExThemer.Register<RichTextBox>((tb, theme) =>
         {
             ExThemer.KeepDefaults(tb, theme, nameof(tb.BackColor), nameof(tb.ForeColor), nameof(tb.BorderStyle));
-            if (!theme.UseSystemStyle)
+            if (theme.Look != ExLook.System)
             {
                 tb.BackColor = theme.BoxBackColor;
                 tb.ForeColor = theme.BoxForeColor;
@@ -137,7 +139,7 @@ public static partial class FormUtils
             ExThemer.KeepDefaults(tv, theme, nameof(tv.BorderStyle));
             tv.BackColor = theme.BoxBackColor;
             tv.ForeColor = theme.BoxForeColor;
-            if (!theme.UseSystemStyle && tv.BorderStyle != BorderStyle.None)
+            if (theme.Look != ExLook.System && tv.BorderStyle != BorderStyle.None)
                 tv.BorderStyle = BorderStyle.FixedSingle;
 
             SetBorder(tv, tv.BorderStyle, theme);
@@ -148,7 +150,7 @@ public static partial class FormUtils
             ExThemer.KeepDefaults(lb, theme, nameof(lb.BorderStyle));
             lb.BackColor = theme.BoxBackColor;
             lb.ForeColor = theme.BoxForeColor;
-            if (!theme.UseSystemStyle && lb.BorderStyle != BorderStyle.None)
+            if (theme.Look != ExLook.System && lb.BorderStyle != BorderStyle.None)
                 lb.BorderStyle = BorderStyle.FixedSingle;
 
             SetBorder(lb, lb.BorderStyle, theme);
@@ -159,7 +161,7 @@ public static partial class FormUtils
             ms.BackColor = theme.PanelBackColor;
             ms.ForeColor = theme.PanelForeColor;
             ms.RenderMode = ToolStripRenderMode.Professional;
-            ms.Renderer = theme.UseSystemStyle
+            ms.Renderer = theme.Look == ExLook.System
                 ? new ToolStripProfessionalRenderer(new LightColorTable())
                 : new MyMenuRenderer(new MyColorTable(), false);
             ApplyToolStripItems(ms.Items, theme, false);
@@ -170,7 +172,7 @@ public static partial class FormUtils
             ApplyToolStrip(ss, theme);
 
             // stavovy riadok ma vlastnu farbu stylu (predvolene ako panel); polozky ju dostanu tiez, inak by mali
-            // pozadie panela - rozbalovacie ponuky tlacidiel ostavaju vo farbach panela
+            // pozadie panela - rozbalovacie ponuky tlacidiel ostavaju vo farbach ponuky
             var bar = GlobSettings.UsingStyle.ControlsColorScheme.StatusBar;
             ss.BackColor = bar.BackColor;
             ss.ForeColor = bar.ForeColor;
@@ -197,7 +199,7 @@ public static partial class FormUtils
     {
         ExThemer.KeepDefaults(label, theme, nameof(label.BackColor));
         label.ForeColor = theme.LabelForeColor;
-        if (!theme.UseSystemStyle && (label.BackColor == Color.Transparent || !HasOwnBackColor(label)))
+        if (theme.Look != ExLook.System && (label.BackColor == Color.Transparent || !HasOwnBackColor(label)))
             label.BackColor = Color.Transparent;
     }
 
@@ -207,14 +209,14 @@ public static partial class FormUtils
     // vlastny styl: okraj farbou temy ako ExTextBox (zoznam bez okraja v navrhu ostava bez okraja), systemovy styl:
     // systemovy okraj z navrhu
     private static void SetBorder(Control control, BorderStyle style, ExTheme theme) =>
-        control.SetBorderColor(!theme.UseSystemStyle && style != BorderStyle.None ? theme.BorderColor : null);
+        control.SetBorderColor(theme.Look != ExLook.System && style != BorderStyle.None ? theme.BorderColor : null);
 
     private static void ApplyToolStrip(ToolStrip ts, ExTheme theme)
     {
         ts.BackColor = theme.PanelBackColor;
         ts.ForeColor = theme.PanelForeColor;
         ts.RenderMode = ToolStripRenderMode.Professional;
-        ts.Renderer = theme.UseSystemStyle
+        ts.Renderer = theme.Look == ExLook.System
             ? new MyMenuRenderer(new LightColorTable(), true)
             : new MyMenuRenderer(new MyColorTable(), false);
         ApplyToolStripItems(ts.Items, theme, true);
@@ -223,7 +225,7 @@ public static partial class FormUtils
     private static void ApplyContextMenu(ContextMenuStrip strip, ExTheme theme)
     {
         strip.RenderMode = ToolStripRenderMode.Professional;
-        strip.Renderer = theme.UseSystemStyle
+        strip.Renderer = theme.Look == ExLook.System
             ? new ToolStripProfessionalRenderer(new LightColorTable())
             : new MyMenuRenderer(new MyColorTable(), true);
         SetColors(strip);
@@ -246,18 +248,19 @@ public static partial class FormUtils
         void SetColors(Component item)
         {
             ExThemer.KeepDefaults(item, theme, nameof(Control.BackColor), nameof(Control.ForeColor));
-            if (theme.UseSystemStyle)
+            if (theme.Look == ExLook.System)
                 return;
 
+            // ponuka je zoznam - farba boxu (vo svetlej scheme biela ako vo Windows)
             switch (item)
             {
                 case ToolStrip ts:
-                    ts.BackColor = theme.PanelBackColor;
-                    ts.ForeColor = theme.PanelForeColor;
+                    ts.BackColor = theme.BoxBackColor;
+                    ts.ForeColor = theme.BoxForeColor;
                     break;
                 case ToolStripItem tsi:
-                    tsi.BackColor = theme.PanelBackColor;
-                    tsi.ForeColor = theme.PanelForeColor;
+                    tsi.BackColor = theme.BoxBackColor;
+                    tsi.ForeColor = theme.BoxForeColor;
                     break;
             }
         }
@@ -269,8 +272,11 @@ public static partial class FormUtils
     /// <param name="items">polozky</param>
     /// <param name="theme">tema</param>
     /// <param name="buttonDropDowns">ci prechadzat aj rozbalovacie tlacidla panela nastrojov</param>
-    private static void ApplyToolStripItems(ToolStripItemCollection items, ExTheme theme, bool buttonDropDowns)
+    /// <param name="onDropDown">polozky rozbalenej ponuky - vo vlastnom vzhlade maju farby boxu ako ponuka</param>
+    private static void ApplyToolStripItems(ToolStripItemCollection items, ExTheme theme, bool buttonDropDowns, bool onDropDown = false)
     {
+        // rozbalena ponuka je zoznam - vo vlastnom vzhlade farba boxu (vo svetlej scheme biela ako vo Windows)
+        var list = onDropDown && theme.Look != ExLook.System;
         foreach (ToolStripItem item in items)
         {
             // polozka s vlastnou temou si najprv zapamata hodnoty z navrhu a nastavi sa sama, farby panela dostane
@@ -278,22 +284,22 @@ public static partial class FormUtils
             var themed = item is IThemeable or ToolStripControlHost { Control: IThemeable };
             if (themed)
                 ApplyItemTheme(item, theme);
-            if (!themed || theme.UseSystemStyle)
+            if (!themed || theme.Look == ExLook.System)
             {
-                item.BackColor = theme.PanelBackColor;
-                item.ForeColor = theme.PanelForeColor;
+                item.BackColor = list ? theme.BoxBackColor : theme.PanelBackColor;
+                item.ForeColor = list ? theme.BoxForeColor : theme.PanelForeColor;
             }
 
             switch (item)
             {
                 case ToolStripMenuItem tsmi:
-                    ApplyToolStripItems(tsmi.DropDown.Items, theme, buttonDropDowns);
+                    ApplyToolStripItems(tsmi.DropDown.Items, theme, buttonDropDowns, true);
                     break;
                 case ToolStripSplitButton tssb when buttonDropDowns:
-                    ApplyToolStripItems(tssb.DropDownItems, theme, buttonDropDowns);
+                    ApplyToolStripItems(tssb.DropDownItems, theme, buttonDropDowns, true);
                     break;
                 case ToolStripDropDownButton tsddb when buttonDropDowns:
-                    ApplyToolStripItems(tsddb.DropDownItems, theme, buttonDropDowns);
+                    ApplyToolStripItems(tsddb.DropDownItems, theme, buttonDropDowns, true);
                     break;
                 // prvok vlozeny do panela cez hostitela (napr. obycajne pole) - inak by ostal vo farbach systemu
                 case ToolStripControlHost host when !themed:
@@ -322,7 +328,7 @@ public static partial class FormUtils
         // farby prikazov dostane aj ich popis, ale obnova farieb mriezky ho vynecha
         foreach (Control command in grid.Controls[1].Controls)
             ExThemer.KeepDefaults(command, theme, nameof(command.BackColor), nameof(command.ForeColor));
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
         {
             grid.BackColor = theme.PanelBackColor;
             grid.ForeColor = theme.PanelForeColor;
@@ -345,6 +351,13 @@ public static partial class FormUtils
         grid.Controls[2].Controls[0].SetDarkScrollBars(theme.DarkScrollBars);
     }
 
+    // farba medzi dvomi farbami (0 = from, 1 = to)
+    private static Color Blend(Color from, Color to, double amount)
+    {
+        static int Mix(int a, int b, double t) => (int)Math.Round(a + (b - a) * t, MidpointRounding.AwayFromZero);
+        return Color.FromArgb(Mix(from.R, to.R, amount), Mix(from.G, to.G, amount), Mix(from.B, to.B, amount));
+    }
+
     private static void ApplyDataGridView(DataGridView dgv, ExTheme theme)
     {
         // ikona chyby bunky a riadka z banky namiesto systemovej
@@ -358,7 +371,7 @@ public static partial class FormUtils
         foreach (var style in new[] { dgv.ColumnHeadersDefaultCellStyle, dgv.RowHeadersDefaultCellStyle, dgv.DefaultCellStyle })
             ExThemer.KeepDefaults(style, theme, nameof(style.BackColor), nameof(style.ForeColor));
 
-        dgv.EnableHeadersVisualStyles = theme.UseSystemStyle;
+        dgv.EnableHeadersVisualStyles = theme.Look == ExLook.System;
         dgv.DefaultCellStyle.SelectionBackColor = theme.HighlightBackColor;
         dgv.DefaultCellStyle.SelectionForeColor = theme.HighlightForeColor;
         dgv.RowHeadersDefaultCellStyle.SelectionBackColor = theme.HighlightBackColor;
@@ -366,14 +379,23 @@ public static partial class FormUtils
         dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = theme.HighlightBackColor;
         dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = theme.HighlightForeColor;
 
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
         {
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = theme.ButtonBackColor;
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = theme.ButtonForeColor;
-            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            // hlavicky Windows 10 a 11 su biele: systemova farba tlacidla znamena hlavicku Windows (ako plocha tlacidla
+            // v ExControls), vybrany stlpec ma nadych zvyraznenia s textom hlavicky (Windows BCDCF4 s ciernym textom)
+            var (header, headerFore) = theme.ButtonBackColor.IsSystemColor
+                ? (theme.BoxBackColor, theme.BoxForeColor)
+                : (theme.ButtonBackColor, theme.ButtonForeColor);
+            var headerSelected = Blend(header, theme.HighlightBackColor, 0.265);
+            foreach (var style in new[] { dgv.ColumnHeadersDefaultCellStyle, dgv.RowHeadersDefaultCellStyle })
+            {
+                style.BackColor = header;
+                style.ForeColor = headerFore;
+                style.SelectionBackColor = headerSelected;
+                style.SelectionForeColor = headerFore;
+            }
 
-            dgv.RowHeadersDefaultCellStyle.BackColor = theme.ButtonBackColor;
-            dgv.RowHeadersDefaultCellStyle.ForeColor = theme.ButtonForeColor;
+            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             dgv.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
 
             dgv.DefaultCellStyle.BackColor = theme.BoxBackColor;
@@ -381,7 +403,8 @@ public static partial class FormUtils
 
             dgv.ForeColor = theme.PanelForeColor;
             dgv.BackColor = theme.PanelBackColor;
-            dgv.BackgroundColor = theme.BoxBackColor;
+            // prazdna plocha: pri farbach panela z Windows tmavsia siva ako vo Windows, inak farba boxu
+            dgv.BackgroundColor = theme.PanelBackColor.IsSystemColor ? SystemColors.AppWorkspace : theme.BoxBackColor;
             dgv.GridColor = theme.BorderColor;
             dgv.BorderStyle = BorderStyle.None;
         }
@@ -404,7 +427,7 @@ public static partial class FormUtils
                     ExThemer.KeepDefaults(cbutton, theme, nameof(cbutton.FlatStyle));
                     ExThemer.KeepDefaults(cbutton.DefaultCellStyle, theme, nameof(DataGridViewCellStyle.ForeColor), nameof(DataGridViewCellStyle.BackColor),
                         nameof(DataGridViewCellStyle.SelectionBackColor), nameof(DataGridViewCellStyle.SelectionForeColor));
-                    if (!theme.UseSystemStyle)
+                    if (theme.Look != ExLook.System)
                     {
                         cbutton.FlatStyle = FlatStyle.Flat;
                         cbutton.DefaultCellStyle.ForeColor = theme.ButtonForeColor;
@@ -419,7 +442,7 @@ public static partial class FormUtils
                 {
                     ExThemer.KeepDefaults(dcl, theme, nameof(dcl.LinkColor), nameof(dcl.ActiveLinkColor), nameof(dcl.TrackVisitedState),
                         nameof(dcl.LinkBehavior));
-                    if (!theme.UseSystemStyle)
+                    if (theme.Look != ExLook.System)
                     {
                         dcl.LinkColor = ControlPaint.LightLight(theme.HighlightBackColor);
                         dcl.ActiveLinkColor = theme.PanelForeColor;
@@ -433,7 +456,9 @@ public static partial class FormUtils
                 {
                     ccb.CellTemplate = new DataGridViewExCheckBoxCell
                     {
-                        DefaultStyle = theme.UseSystemStyle,
+                        Look = theme.Look,
+                        AccentColor = theme.AccentColor,
+                        AccentForeColor = theme.AccentForeColor,
                         BorderColor = theme.BorderColor,
                         MarkColor = theme.MarkColor,
                         SquareBackColor = theme.PanelBackColor,

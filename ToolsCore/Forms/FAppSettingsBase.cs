@@ -90,6 +90,13 @@ public partial class FAppSettingsBase : Form
             [AppLanguage.Slovak] = "Slovenčina",
             [AppLanguage.Czech] = "Čeština" 
         });
+        cbControlsLook.BindEnum(new Dictionary<ControlsLook, string>
+        {
+            [ControlsLook.System] = Resources.Settings_ControlsLookSystem,
+            [ControlsLook.Windows] = Resources.Settings_ControlsLookWindows,
+            [ControlsLook.Windows10] = Resources.Settings_ControlsLookWindows10,
+            [ControlsLook.Windows11] = Resources.Settings_ControlsLookWindows11
+        });
 
         if (ReopenLastText is { } reopenText)
             cboxReopenLast.Text = reopenText;
@@ -190,6 +197,8 @@ public partial class FAppSettingsBase : Form
         }
 
         SaveData();
+        // vzhlad prvkov plati hned ako schema (tema okien sa obnovi nizsie)
+        GlobSettings.ControlsLook = Styles.ControlsLook;
         // tabulky a editory prevezmu pisma hned; pismo rozhrania az po restarte (meni rozlozenie okien)
         GlobSettings.Fonts = Config.Fonts with { Interface = GlobSettings.Fonts.Interface };
         FormUtils.RefreshFonts();
@@ -357,6 +366,7 @@ public partial class FAppSettingsBase : Form
         Bind(cbLightScheme, Styles.LightScheme);
         Bind(cbDarkScheme, Styles.DarkScheme);
         cboxFollowSystem.Checked = Styles.FollowSystem;
+        cbControlsLook.SelectedValue = Styles.ControlsLook;
         _changingStyleSelection = false;
         RefreshFollowSystem();
     }
@@ -384,6 +394,12 @@ public partial class FAppSettingsBase : Form
 
         Styles.Active = style.Name;
         colorSchemePage.SelectScheme(style);
+    }
+
+    private void CbControlsLook_SelectionChangeCommitted(object? sender, EventArgs e)
+    {
+        if (cbControlsLook.SelectedValue is ControlsLook look)
+            Styles.ControlsLook = look;
     }
 
     private void CboxFollowSystem_CheckedChanged(object? sender, EventArgs e)

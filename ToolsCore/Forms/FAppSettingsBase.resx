@@ -575,7 +575,7 @@
     <value>gbAppearance</value>
   </data>
   <data name="&gt;&gt;lStyle.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>9</value>
   </data>
   <data name="cbStyle.Location" type="System.Drawing.Point, System.Drawing">
     <value>216, 22</value>
@@ -596,19 +596,19 @@
     <value>gbAppearance</value>
   </data>
   <data name="&gt;&gt;cbStyle.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>8</value>
   </data>
   <data name="cboxShowToolbar.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="cboxShowToolbar.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 138</value>
+    <value>8, 166</value>
   </data>
   <data name="cboxShowToolbar.Size" type="System.Drawing.Size, System.Drawing">
     <value>170, 19</value>
   </data>
   <data name="cboxShowToolbar.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
+    <value>9</value>
   </data>
   <data name="cboxShowToolbar.Text" xml:space="preserve">
     <value>Zobraziť panel nástrojov</value>
@@ -722,7 +722,7 @@
     <value>gbAppearance</value>
   </data>
   <data name="&gt;&gt;cboxFollowSystem.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>7</value>
   </data>
   <data name="lLightScheme.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -749,7 +749,7 @@
     <value>gbAppearance</value>
   </data>
   <data name="&gt;&gt;lLightScheme.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>6</value>
   </data>
   <data name="cbLightScheme.Location" type="System.Drawing.Point, System.Drawing">
     <value>216, 78</value>
@@ -770,7 +770,7 @@
     <value>gbAppearance</value>
   </data>
   <data name="&gt;&gt;cbLightScheme.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>5</value>
   </data>
   <data name="lDarkScheme.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -797,7 +797,7 @@
     <value>gbAppearance</value>
   </data>
   <data name="&gt;&gt;lDarkScheme.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>4</value>
   </data>
   <data name="cbDarkScheme.Location" type="System.Drawing.Point, System.Drawing">
     <value>216, 106</value>
@@ -818,6 +818,54 @@
     <value>gbAppearance</value>
   </data>
   <data name="&gt;&gt;cbDarkScheme.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="lControlsLook.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lControlsLook.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 138</value>
+  </data>
+  <data name="lControlsLook.Size" type="System.Drawing.Size, System.Drawing">
+    <value>84, 15</value>
+  </data>
+  <data name="lControlsLook.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="lControlsLook.Text" xml:space="preserve">
+    <value>Vzhľad prvkov:</value>
+  </data>
+  <data name="&gt;&gt;lControlsLook.Name" xml:space="preserve">
+    <value>lControlsLook</value>
+  </data>
+  <data name="&gt;&gt;lControlsLook.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lControlsLook.Parent" xml:space="preserve">
+    <value>gbAppearance</value>
+  </data>
+  <data name="&gt;&gt;lControlsLook.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="cbControlsLook.Location" type="System.Drawing.Point, System.Drawing">
+    <value>216, 134</value>
+  </data>
+  <data name="cbControlsLook.Size" type="System.Drawing.Size, System.Drawing">
+    <value>219, 23</value>
+  </data>
+  <data name="cbControlsLook.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;cbControlsLook.Name" xml:space="preserve">
+    <value>cbControlsLook</value>
+  </data>
+  <data name="&gt;&gt;cbControlsLook.Type" xml:space="preserve">
+    <value>ExControls.ExComboBox, ExControls, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;cbControlsLook.Parent" xml:space="preserve">
+    <value>gbAppearance</value>
+  </data>
+  <data name="&gt;&gt;cbControlsLook.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
   <metadata name="cmsManage.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">

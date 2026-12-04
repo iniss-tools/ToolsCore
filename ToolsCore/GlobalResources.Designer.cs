@@ -320,6 +320,15 @@ namespace ToolsCore {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Akcent (predvolené tlačidlo, zaškrtnutie, fokus).
+        /// </summary>
+        public static string NameColorSettings_Accent {
+            get {
+                return ResourceManager.GetString("NameColorSettings_Accent", resourceCulture);
+            }
+        }
+
         
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.

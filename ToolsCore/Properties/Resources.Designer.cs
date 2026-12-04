@@ -203,6 +203,42 @@ namespace ToolsCore.Properties {
                 return ResourceManager.GetString("Settings_SearchHint", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Systémový.
+        /// </summary>
+        internal static string Settings_ControlsLookSystem {
+            get {
+                return ResourceManager.GetString("Settings_ControlsLookSystem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Podľa verzie Windows.
+        /// </summary>
+        internal static string Settings_ControlsLookWindows {
+            get {
+                return ResourceManager.GetString("Settings_ControlsLookWindows", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Windows 10.
+        /// </summary>
+        internal static string Settings_ControlsLookWindows10 {
+            get {
+                return ResourceManager.GetString("Settings_ControlsLookWindows10", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Windows 11.
+        /// </summary>
+        internal static string Settings_ControlsLookWindows11 {
+            get {
+                return ResourceManager.GetString("Settings_ControlsLookWindows11", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Zobraziť podrobnosti.
