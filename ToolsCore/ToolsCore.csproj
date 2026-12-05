@@ -11,6 +11,8 @@
 	<ItemGroup>
 		<!-- len pre Rider ([UsedImplicitly]); atributy su [Conditional], za behu sa DLL nepotrebuje -->
 		<PackageReference Include="ExcelDataReader" Version="3.9.0" />
+		<!-- zapis .xlsx (export zoznamu vlakov a vysledku porovnania) - ExcelDataReader len cita -->
+		<PackageReference Include="ClosedXML" Version="0.105.1" />
 		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
 		<PackageReference Include="JetBrains.Annotations" Version="2026.2.0" PrivateAssets="all" ExcludeAssets="runtime" />
 		<PackageReference Include="Svg" Version="3.4.8" />

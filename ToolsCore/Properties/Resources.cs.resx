@@ -285,4 +285,121 @@ Nainstalovaná verze: {1}</value>
   <data name="Settings_UpdatesUnavailable" xml:space="preserve">
     <value>Toto sestavení programu aktualizace nekontroluje.</value>
   </data>
+  <data name="Print_Page" xml:space="preserve">
+    <value>Strana {0} z {1}</value>
+  </data>
+  <data name="Print_Empty" xml:space="preserve">
+    <value>Bez záznamů</value>
+  </data>
+  <data name="Print_SortProgram" xml:space="preserve">
+    <value>(pořadí programu)</value>
+  </data>
+  <data name="Print_ZoomWhole" xml:space="preserve">
+    <value>Celá stránka</value>
+  </data>
+  <data name="Print_ZoomWidth" xml:space="preserve">
+    <value>Šířka stránky</value>
+  </data>
+  <data name="Print_MoveUp" xml:space="preserve">
+    <value>Posunout sloupec výš</value>
+  </data>
+  <data name="Print_MoveDown" xml:space="preserve">
+    <value>Posunout sloupec níž</value>
+  </data>
+  <data name="Print_NoColumns" xml:space="preserve">
+    <value>Vyberte alespoň jeden sloupec.</value>
+  </data>
+  <data name="Print_NoPrinter" xml:space="preserve">
+    <value>Ve Windows není nainstalována žádná tiskárna.</value>
+  </data>
+  <data name="Print_NoPdfPrinter" xml:space="preserve">
+    <value>Tiskárna Microsoft Print to PDF není nainstalována. Zapněte ji v okně Zapnout nebo vypnout funkce systému Windows.</value>
+  </data>
+  <data name="Print_Failed" xml:space="preserve">
+    <value>Tisk se nezdařil: {0}</value>
+  </data>
+  <data name="Print_PdfFilter" xml:space="preserve">
+    <value>Dokument PDF (*.pdf)|*.pdf</value>
+  </data>
+  <data name="Sheet_SaveFilter" xml:space="preserve">
+    <value>Sešit Excelu (*.xlsx)|*.xlsx|CSV oddělené středníkem (*.csv)|*.csv</value>
+  </data>
+  <data name="Sheet_SaveFailed" xml:space="preserve">
+    <value>Soubor {0} se nepodařilo uložit: {1}</value>
+  </data>
+  <data name="Sheet_SectionColumn" xml:space="preserve">
+    <value>Část</value>
+  </data>
+  <data name="Compare_Added" xml:space="preserve">
+    <value>Přidané ({0})</value>
+  </data>
+  <data name="Compare_Removed" xml:space="preserve">
+    <value>Zrušené ({0})</value>
+  </data>
+  <data name="Compare_Changed" xml:space="preserve">
+    <value>Změněné ({0})</value>
+  </data>
+  <data name="Compare_KindAdded" xml:space="preserve">
+    <value>Přidané</value>
+  </data>
+  <data name="Compare_KindRemoved" xml:space="preserve">
+    <value>Zrušené</value>
+  </data>
+  <data name="Compare_KindChanged" xml:space="preserve">
+    <value>Změněné</value>
+  </data>
+  <data name="Compare_All" xml:space="preserve">
+    <value>(vše)</value>
+  </data>
+  <data name="Compare_Sources" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="Compare_NoChanges" xml:space="preserve">
+    <value>{0} → {1}: beze změn</value>
+  </data>
+  <data name="Compare_Stale" xml:space="preserve">
+    <value>Data se od porovnání změnila, výsledek nemusí platit.</value>
+  </data>
+  <data name="Compare_Running" xml:space="preserve">
+    <value>Porovnává se...</value>
+  </data>
+  <data name="Compare_Hint" xml:space="preserve">
+    <value>Tlačítkem Porovnat vyberte, co porovnat.</value>
+  </data>
+  <data name="Compare_Failed" xml:space="preserve">
+    <value>Porovnání selhalo: {0}</value>
+  </data>
+  <data name="Compare_Title" xml:space="preserve">
+    <value>Porovnání</value>
+  </data>
+  <data name="Compare_LayoutList" xml:space="preserve">
+    <value>Jeden seznam</value>
+  </data>
+  <data name="Compare_LayoutKinds" xml:space="preserve">
+    <value>Podle druhu změny</value>
+  </data>
+  <data name="Compare_LayoutAreas" xml:space="preserve">
+    <value>Podle oblasti</value>
+  </data>
+  <data name="Compare_ColumnKind" xml:space="preserve">
+    <value>Změna</value>
+  </data>
+  <data name="Compare_ColumnArea" xml:space="preserve">
+    <value>Oblast</value>
+  </data>
+  <data name="Compare_ColumnTitle" xml:space="preserve">
+    <value>Položka</value>
+  </data>
+  <data name="Compare_ColumnStation" xml:space="preserve">
+    <value>Stanice</value>
+  </data>
+  <data name="Compare_ColumnField" xml:space="preserve">
+    <value>Údaj</value>
+  </data>
+  <data name="Compare_ColumnOld" xml:space="preserve">
+    <value>Původně</value>
+  </data>
+  <data name="Compare_ColumnNew" xml:space="preserve">
+    <value>Nyní</value>
+  </data>
 </root>

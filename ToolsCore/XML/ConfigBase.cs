@@ -96,6 +96,27 @@ public record ConfigBase()
     }
 
     /// <summary>
+    /// Zapamatane nastavenia tlace zoznamov (stlpce, zoradenie, orientacia).
+    /// </summary>
+    [XmlArray("Prints"), XmlArrayItem("Print")]
+    public List<PrintSettings> Prints { get; set; } = [];
+
+    /// <summary>
+    /// Nastavenie tlace zoznamu; <see langword="null" /> = predvolene.
+    /// </summary>
+    public PrintSettings? PrintOf(string id) => Prints.FirstOrDefault(p => p.Id == id);
+
+    /// <summary>
+    /// Zapamata nastavenie tlace zoznamu.
+    /// </summary>
+    public void SetPrint(PrintSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+        Prints.RemoveAll(p => p.Id == settings.Id);
+        Prints.Add(settings);
+    }
+
+    /// <summary>
     /// Rozlozenie ukotvitelnych panelov hlavneho okna (<c>ExDockManager.SaveLayout</c>); <see langword="null" /> = predvolene.
     /// </summary>
     [XmlElement("DockLayout")]
@@ -121,5 +142,6 @@ public record ConfigBase()
         DockLayout = original.DockLayout;
         Shortcuts = original.Shortcuts.Clone();
         Grids = original.Grids.Select(g => g.Clone()).ToList();
+        Prints = original.Prints.Select(p => p.Clone()).ToList();
     }
 }

@@ -183,6 +183,9 @@ public static partial class FormUtils
             }
         });
         ExThemer.Register<DataGridView>(ApplyDataGridView);
+        // nahlad tlace ma posuvniky ako podriadene prvky HScrollBar a VScrollBar; plochu okolo stran mu nastavi okno tlace
+        ExThemer.Register<PrintPreviewControl>((ppc, theme) => ExThemer.Apply(ppc.Controls, theme));
+        ExThemer.Register<ScrollBar>((sb, theme) => sb.SetDarkScrollBars(theme.DarkScrollBars));
         ExThemer.Register<UserControl>((uc, theme) =>
         {
             ExThemer.Apply(uc.Controls, theme);

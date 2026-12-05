@@ -7,7 +7,6 @@ namespace ToolsCore.Iniss2.Grafikon;
 /// </summary>
 public sealed class StationTimetable
 {
-    private readonly IReadOnlyList<TrainPosition> _positions;
     private readonly Dictionary<string, (DateOnly From, DateOnly To)> _ranges;
     private readonly Dictionary<TrainPosition, BitArray> _positionDays = [];
 
@@ -17,7 +16,7 @@ public sealed class StationTimetable
         Station = station;
         Tracks = tracks;
         Trains = gv.Trains;
-        _positions = positions;
+        Positions = positions;
         _ranges = gv.TrainRanges(station.Station);
         Calls = gv.Trains
             .SelectMany(train => train.Variants.SelectMany(variant => variant.Stops
@@ -46,6 +45,11 @@ public sealed class StationTimetable
     /// Kolaje stanice.
     /// </summary>
     public IReadOnlyList<TrackDefinition> Tracks { get; }
+
+    /// <summary>
+    /// Kolaje vlakov (Positions.xml) v poradi suboru.
+    /// </summary>
+    public IReadOnlyList<TrainPosition> Positions { get; }
 
     /// <summary>
     /// Vlaky grafikonu tak, ako ich drzi server, v poradi suboru GV.XML. Stanice nacitane cez
@@ -112,22 +116,43 @@ public sealed class StationTimetable
         ArgumentNullException.ThrowIfNull(timetable);
 
         var groupDir = Path.Combine(dataDir, group.Name);
-        var mos = new Dictionary<int, List<MosTrain>>();
-        foreach (var item in group.Items)
-            mos.TryAdd(item.Station, MosFile.Read(Path.Combine(groupDir, item.Directory)));
-        var server = timetable.ForServer(group.Items.Select(item => item.Station).ToHashSet(), mos);
-
-        return stations.Select(station => Create(groupDir, group, station, server)).ToList();
-    }
-
-    private static StationTimetable Create(string groupDir, DirListGroup group, DirListItem station, GvFile server)
-    {
-        ArgumentNullException.ThrowIfNull(station);
+        string StationDir(DirListItem item) => Path.Combine(groupDir, item.Directory);
 
         // PositionsDef.xml server v kazdej stanici nevyzaduje
-        var stationDir = Path.Combine(groupDir, station.Directory);
-        var tracks = File.Exists(Path.Combine(stationDir, PositionsDefFile.FileName)) ? PositionsDefFile.Read(stationDir) : [];
-        return new StationTimetable(group, station, server, tracks, PositionsFile.Read(stationDir));
+        return Create(group, stations, timetable, item => MosFile.Read(StationDir(item)),
+            item => File.Exists(Path.Combine(StationDir(item), PositionsDefFile.FileName)) ? PositionsDefFile.Read(StationDir(item)) : [],
+            item => PositionsFile.Read(StationDir(item)));
+    }
+
+    /// <summary>
+    /// Grafikony viacerych stanic z dat v pamati (napr. s neulozenymi zmenami kolaji alebo MOS.xml) - pozri
+    /// <see cref="ReadMany(string, DirListGroup, IReadOnlyList{DirListItem})" />.
+    /// </summary>
+    /// <param name="group">grafikon</param>
+    /// <param name="stations">stanice grafikonu</param>
+    /// <param name="timetable">vlaky grafikonu tak, ako su v subore (<see cref="GvFile.Load" />)</param>
+    /// <param name="mos">zaznamy MOS.xml stanice grafikonu (vola sa pre kazdu stanicu grafikonu)</param>
+    /// <param name="tracks">kolaje stanice (PositionsDef.xml)</param>
+    /// <param name="positions">kolaje vlakov v stanici (Positions.xml)</param>
+    /// <returns>grafikony stanic v poradi <paramref name="stations" /></returns>
+    public static IReadOnlyList<StationTimetable> Create(DirListGroup group, IReadOnlyList<DirListItem> stations, GvFile timetable,
+        Func<DirListItem, IReadOnlyList<MosTrain>> mos, Func<DirListItem, IReadOnlyList<TrackDefinition>> tracks,
+        Func<DirListItem, IReadOnlyList<TrainPosition>> positions)
+    {
+        ArgumentNullException.ThrowIfNull(group);
+        ArgumentNullException.ThrowIfNull(stations);
+        ArgumentNullException.ThrowIfNull(timetable);
+        ArgumentNullException.ThrowIfNull(mos);
+        ArgumentNullException.ThrowIfNull(tracks);
+        ArgumentNullException.ThrowIfNull(positions);
+
+        var records = new Dictionary<int, List<MosTrain>>();
+        foreach (var item in group.Items.Where(item => !records.ContainsKey(item.Station)))
+            records[item.Station] = [.. mos(item)];
+        var server = timetable.ForServer(group.Items.Select(item => item.Station).ToHashSet(), records);
+
+        return stations.Select(station => new StationTimetable(group, station ?? throw new ArgumentException(null, nameof(stations)), server,
+            tracks(station), positions(station))).ToList();
     }
 
     /// <summary>
@@ -149,7 +174,7 @@ public sealed class StationTimetable
         if (day < range.From || day > range.To)
             return null;
 
-        return _positions.FirstOrDefault(position => position.Train == number && DaysOf(position, range)[day.DayNumber - range.From.DayNumber]);
+        return Positions.FirstOrDefault(position => position.Train == number && DaysOf(position, range)[day.DayNumber - range.From.DayNumber]);
     }
 
     /// <summary>

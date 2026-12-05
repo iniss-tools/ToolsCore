@@ -536,5 +536,356 @@ namespace ToolsCore.Properties {
                 return ResourceManager.GetString("Settings_UpdatesUnavailable", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Strana {0} z {1}.
+        /// </summary>
+        internal static string Print_Page {
+            get {
+                return ResourceManager.GetString("Print_Page", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bez záznamov.
+        /// </summary>
+        internal static string Print_Empty {
+            get {
+                return ResourceManager.GetString("Print_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (poradie programu).
+        /// </summary>
+        internal static string Print_SortProgram {
+            get {
+                return ResourceManager.GetString("Print_SortProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Celá strana.
+        /// </summary>
+        internal static string Print_ZoomWhole {
+            get {
+                return ResourceManager.GetString("Print_ZoomWhole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Šírka strany.
+        /// </summary>
+        internal static string Print_ZoomWidth {
+            get {
+                return ResourceManager.GetString("Print_ZoomWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Posunúť stĺpec vyššie.
+        /// </summary>
+        internal static string Print_MoveUp {
+            get {
+                return ResourceManager.GetString("Print_MoveUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Posunúť stĺpec nižšie.
+        /// </summary>
+        internal static string Print_MoveDown {
+            get {
+                return ResourceManager.GetString("Print_MoveDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vyberte aspoň jeden stĺpec..
+        /// </summary>
+        internal static string Print_NoColumns {
+            get {
+                return ResourceManager.GetString("Print_NoColumns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vo Windows nie je nainštalovaná žiadna tlačiareň..
+        /// </summary>
+        internal static string Print_NoPrinter {
+            get {
+                return ResourceManager.GetString("Print_NoPrinter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tlačiareň Microsoft Print to PDF nie je nainštalovaná. Zapnite ju v okne Zapnúť alebo vypnúť súčasti....
+        /// </summary>
+        internal static string Print_NoPdfPrinter {
+            get {
+                return ResourceManager.GetString("Print_NoPdfPrinter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tlač sa nepodarila: {0}.
+        /// </summary>
+        internal static string Print_Failed {
+            get {
+                return ResourceManager.GetString("Print_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dokument PDF (*.pdf)|*.pdf.
+        /// </summary>
+        internal static string Print_PdfFilter {
+            get {
+                return ResourceManager.GetString("Print_PdfFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zošit Excelu (*.xlsx)|*.xlsx|CSV oddelené bodkočiarkou (*.csv)|*.csv.
+        /// </summary>
+        internal static string Sheet_SaveFilter {
+            get {
+                return ResourceManager.GetString("Sheet_SaveFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Súbor {0} sa nepodarilo uložiť: {1}.
+        /// </summary>
+        internal static string Sheet_SaveFailed {
+            get {
+                return ResourceManager.GetString("Sheet_SaveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Časť.
+        /// </summary>
+        internal static string Sheet_SectionColumn {
+            get {
+                return ResourceManager.GetString("Sheet_SectionColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pridané ({0}).
+        /// </summary>
+        internal static string Compare_Added {
+            get {
+                return ResourceManager.GetString("Compare_Added", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zrušené ({0}).
+        /// </summary>
+        internal static string Compare_Removed {
+            get {
+                return ResourceManager.GetString("Compare_Removed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zmenené ({0}).
+        /// </summary>
+        internal static string Compare_Changed {
+            get {
+                return ResourceManager.GetString("Compare_Changed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pridané.
+        /// </summary>
+        internal static string Compare_KindAdded {
+            get {
+                return ResourceManager.GetString("Compare_KindAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zrušené.
+        /// </summary>
+        internal static string Compare_KindRemoved {
+            get {
+                return ResourceManager.GetString("Compare_KindRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zmenené.
+        /// </summary>
+        internal static string Compare_KindChanged {
+            get {
+                return ResourceManager.GetString("Compare_KindChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (všetko).
+        /// </summary>
+        internal static string Compare_All {
+            get {
+                return ResourceManager.GetString("Compare_All", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} → {1}.
+        /// </summary>
+        internal static string Compare_Sources {
+            get {
+                return ResourceManager.GetString("Compare_Sources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} → {1}: bez rozdielov.
+        /// </summary>
+        internal static string Compare_NoChanges {
+            get {
+                return ResourceManager.GetString("Compare_NoChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Údaje sa od porovnania zmenili, výsledok nemusí platiť..
+        /// </summary>
+        internal static string Compare_Stale {
+            get {
+                return ResourceManager.GetString("Compare_Stale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Porovnáva sa....
+        /// </summary>
+        internal static string Compare_Running {
+            get {
+                return ResourceManager.GetString("Compare_Running", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tlačidlom Porovnať vyberte, čo porovnať..
+        /// </summary>
+        internal static string Compare_Hint {
+            get {
+                return ResourceManager.GetString("Compare_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Porovnanie zlyhalo: {0}.
+        /// </summary>
+        internal static string Compare_Failed {
+            get {
+                return ResourceManager.GetString("Compare_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Porovnanie.
+        /// </summary>
+        internal static string Compare_Title {
+            get {
+                return ResourceManager.GetString("Compare_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jeden zoznam.
+        /// </summary>
+        internal static string Compare_LayoutList {
+            get {
+                return ResourceManager.GetString("Compare_LayoutList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Podľa druhu zmeny.
+        /// </summary>
+        internal static string Compare_LayoutKinds {
+            get {
+                return ResourceManager.GetString("Compare_LayoutKinds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Podľa oblasti.
+        /// </summary>
+        internal static string Compare_LayoutAreas {
+            get {
+                return ResourceManager.GetString("Compare_LayoutAreas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zmena.
+        /// </summary>
+        internal static string Compare_ColumnKind {
+            get {
+                return ResourceManager.GetString("Compare_ColumnKind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Oblasť.
+        /// </summary>
+        internal static string Compare_ColumnArea {
+            get {
+                return ResourceManager.GetString("Compare_ColumnArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Položka.
+        /// </summary>
+        internal static string Compare_ColumnTitle {
+            get {
+                return ResourceManager.GetString("Compare_ColumnTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stanica.
+        /// </summary>
+        internal static string Compare_ColumnStation {
+            get {
+                return ResourceManager.GetString("Compare_ColumnStation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Údaj.
+        /// </summary>
+        internal static string Compare_ColumnField {
+            get {
+                return ResourceManager.GetString("Compare_ColumnField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pôvodne.
+        /// </summary>
+        internal static string Compare_ColumnOld {
+            get {
+                return ResourceManager.GetString("Compare_ColumnOld", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teraz.
+        /// </summary>
+        internal static string Compare_ColumnNew {
+            get {
+                return ResourceManager.GetString("Compare_ColumnNew", resourceCulture);
+            }
+        }
     }
 }

@@ -37,6 +37,13 @@ WinForms ani ExControls, menné priestory sú spoločné s `ToolsCore`.
 - `Tools/` – zvuková banka, `TxtProps`/CSV, `ParseUtils`/`StringUtils`/`PathUtils`, transakčné ukladanie viacerých
   súborov `FileTransaction` (grafikon, globálne nastavenia, banka zvukov), kroky späť a znova nad nemennými stavmi
   `UndoHistory<T>` (GVXEditor); `Updates/` – jadro aktualizácií.
+- `Sheets/` – tabuľka na export a tlač `Sheet` (názov, stĺpce `SheetColumn` s kľúčom a druhom hodnoty `SheetValueKind`,
+  riadky ako text), CSV `SheetCsv` (bodkočiarka, UTF-8 s BOM, hodnoty ako text), triedenie podľa druhu `SheetValueComparer`.
+- `Comparison/` – spoločné jadro porovnania grafikonov GVDEditora a GVXEditora: položka `CompareItem` (druh zmeny, oblasť,
+  názov, zmenené údaje `FieldChange`, stanice `Stations`, cieľ dvojkliku `Target`), opis entity ako zoznam údajov
+  `FieldValue` a porovnanie podľa kľúča `EntityComparison.ByKey`, párovanie variantov `Pairing.Match` podľa skóre
+  (`DaySimilarity` – dni jazdy, pri rôznych obdobiach dni v týždni), zoznam zmien `ChangeListBuilder`. Programy opisujú
+  svoje dáta (`Domain/Comparison/GrafikonDescriber`) a porovnajú ich `GrafikonComparer`, jadro dáta programov nepozná.
 
 ### ToolsCore.Iniss2
 
@@ -73,7 +80,7 @@ v `ToolsCore.Iniss.Tests/Iniss2`.
     konce riadkov ostanú);
   - výluky, odklony a spoločné hlásenia obsluhy `VylukyFile`, `OdklonyFile`, `ConstReportsFile` (`Merge` pridá len
     hlásenia s novým vzorom a stanicami, čísla za najvyšším ako server), pohľad na stanicu `StationTimetable`
-    (`ReadMany` – viac staníc nad jedným pohľadom servera, zastavenia jedného vlaku majú spoločný `GvTrain`
+    (`ReadMany` – viac staníc nad jedným pohľadom servera, `Create` – to isté z dát v pamäti s neuloženými zmenami, zastavenia jedného vlaku majú spoločný `GvTrain`
     a `GvVariant`).
 - `Tables/` – `CommLinesXml` (linky a presmerovanie na simulátor: mení len hodnotu `line`, pri sériovej linke aj
   `typ` na `TCP_CLIENT`, pôvodné v komentári; `Add` doplní linky s novým kľúčom a zvyšok súboru nechá po znakoch),
@@ -145,12 +152,25 @@ v procese programu (GVDEditor, GVXEditor); ostatné programy ho neodkazujú, aby
   oboje (aj web StationSimulatora `lib/issues.ts` a docs `src/data/programs.ts`).
 - `Forms/Elen/ElenBoardView` – bodová tabuľa ELEN (LED, veľkosť bodu podľa prvku, blikanie, orámovanie kódu, klik na
   znak); náhľad na tabuli v ElenFontEditore a `LedPreview` GVDEditora.
+- `Forms/Print/` – okno tlače tabuľky `FPrintSheet` podľa `SheetPrintRequest` (rozloženia, deň `SheetPrintDay`, stĺpce
+  s predvolene skrytými, `Build(rozloženie, deň)` vráti časti ako `Sheet`): výber a poradie stĺpcov, zoradenie, orientácia,
+  písmo, náhľad `SheetPrintDocument`, tlač, PDF cez tlačiareň Microsoft Print to PDF a uloženie tabuľky; nastavenie sa
+  pamätá podľa `Id` v config.xml (`PrintSettings`). Uloženie zošita Excelu alebo CSV `SheetExport.SaveAsync` (xlsx cez
+  `Tools/XlsxWriter`, hárok pre každú časť; CSV jedna tabuľka so stĺpcom Časť). Okno generuje `tools/gen_fprintsheet.py`.
+- `Forms/Compare/CompareView` – panel výsledku porovnania (UserControl do `ExDockPanel`): filtre druhu zmeny, oblasti
+  a stanice (len keď položky stanice majú), zmenené údaje vybranej položky, uloženie a tlač cez `FPrintSheet`.
+  `CompareAsync(prepare)` – `prepare` beží na vlákne okna a zachytí stav (aj neuložené zmeny), vrátená práca beží na
+  pozadí; Porovnať znova zopakuje `prepare`. Program volá `MarkStale` po zmene dát, `Clear` po otvorení iných dát,
+  dvojklik/Enter je udalosť `ItemActivated` s `CompareItem.Target`. Panel generuje `tools/gen_compareview.py`.
+  Oba generátory používajú `formgen.py` z `GVXEditor/tools` – kým sa Designer.cs neupraví ručne, zmena patrí do
+  generátora.
 - `Forms/Calendar/` – okno dátumovej poznámky s kalendárom `FDateLimitEdit.SetDateLimit` a pruh dní variant
   `CalendarStrip` (`CalendarStripData`/`CalendarStripRow`); spoločné pre GVDEditor a GVXEditor.
 - `Utils` (dialógy, grafika, kôš, prvky), `FormUtils` a `ParseUtils`/`StringUtils`/`PathUtils` (Iniss) sú
   `static partial` podľa oblasti – novú metódu dať do zodpovedajúceho súboru.
-- Kódovanie EWA↔WAV len cez `EwaCodec` (aj dĺžka nahrávky `Duration` z hlavičky WAV). Excel len cez `XlsReader`
-  (ExcelDataReader – .xls aj .xlsx, bez Office Interop), shell Windows (Kôš, jump list) cez Vanara.
+- Kódovanie EWA↔WAV len cez `EwaCodec` (aj dĺžka nahrávky `Duration` z hlavičky WAV). Excel číta len `XlsReader`
+  (ExcelDataReader – .xls aj .xlsx, bez Office Interop) a zapisuje len `XlsxWriter` (ClosedXML), shell Windows (Kôš,
+  jump list) cez Vanara.
 - `Icons/` – banka ikon SVG `AppIcons`:
   - Fluent UI System Icons Regular prefarbené na sivú/akcent, každá kresba pre 16/20/24/28/32 px
     `nazov_velkost[_dark].svg`; stavové ikony `status-*` vo vyplnenom štýle, niektoré dvojfarebné ako vo VS (obrys
