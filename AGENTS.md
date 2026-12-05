@@ -134,6 +134,8 @@ v procese programu (GVDEditor, GVXEditor); ostatné programy ho neodkazujú, aby
 ### ToolsCore (WinForms vrstva)
 
 - `AppInit`, formuláre, `Commands`, `XML` štýly, `FormUtils`, `Utils`, `GlobalResources`, logovanie `Tools/AppLog`.
+  Beh programu bez okna (`gtnsim` GTNSimulatora) začína `AppInit.ConsoleInitialization` – log, config.xml len na
+  čítanie (bez resetu a presunu) a jazyk, bez WinForms.
 - `Tools/AppDock` – ukotviteľné panely hlavného okna (`ExDockManager` s textami `GlobalResources.Dock_*`, obnovenie
   rozloženia z `ConfigBase.DockLayout`, neplatné len do logu); `ApplyThemeAndFonts` dá písma aj skrytým a plávajúcim
   panelom (tému im dá `ExDockManager.ApplyTheme`). Používajú ho GVXEditor, GVDEditor, RawBankEditor, ElenFontEditor

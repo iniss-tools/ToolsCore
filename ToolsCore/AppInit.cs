@@ -86,11 +86,7 @@ public static class AppInit
         Application.SetCompatibleTextRenderingDefault(false);
 
         //Nastavenie CultureInfo podla konfiguracie
-        var culture = CultureInfo.CreateSpecificCulture(config.Language == AppLanguage.Czech ? "cs" : "sk");
-        Thread.CurrentThread.CurrentUICulture = culture;
-        Thread.CurrentThread.CurrentCulture = culture;
-        CultureInfo.DefaultThreadCurrentCulture = culture;
-        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        var culture = SetLanguage(config);
 
         //Nastavenie textov tlacitok na MessageBoxoch podla lokalizacie
         ExMessageBox.ButtonOKText = GlobalResources.Global_OK;
@@ -133,6 +129,47 @@ public static class AppInit
         // oznamenie az v Run - okno vytvorene teraz by uz nedovolilo nastavit sposob spracovania vynimiek
         _resetFiles = resetFiles;
         return new AppSession<TC, TS>(config, styles, usingStyle);
+    }
+
+    /// <summary>
+    /// Pripravi beh programu bez okna (konzola): log a jazyk podla konfiguracie. Konfiguraciu len cita - chybajucu ani
+    /// poskodenu nezapisuje (moze ju mat otvorenu okno programu), pouzije predvolenu. Bez stylov, okien a kontroly instancie.
+    /// </summary>
+    /// <returns>nastavenia programu</returns>
+    public static TC ConsoleInitialization<TC>() where TC : ConfigBase, new()
+    {
+        AppLog.Start();
+
+        var file = PathUtils.CombinePath(AppPaths.ConfigDir, FileConsts.FileConfig)!;
+        TC config;
+        try
+        {
+            config = File.Exists(file) ? XmlSerialization.ReadData<TC>(file) : new TC();
+        }
+        catch (Exception e) when (e is InvalidOperationException or XmlException or ArgumentException or FormatException or IOException
+                                      or UnauthorizedAccessException)
+        {
+            Log.Warning(e, "Subor {File} sa nepodarilo precitat - pouziju sa predvolene nastavenia", file);
+            config = new TC();
+        }
+
+        var culture = SetLanguage(config);
+        Log.Information("Program {App} {Version} spusteny bez okna: {Path} (Windows {Os}, .NET {Runtime}, jazyk {Culture})", AppPaths.AppName,
+            Application.ProductVersion, Environment.ProcessPath, Environment.OSVersion.Version, Environment.Version, culture.Name);
+        return config;
+    }
+
+    /// <summary>
+    /// Jazyk a kultura programu podla konfiguracie - pre vsetky vlakna.
+    /// </summary>
+    private static CultureInfo SetLanguage(ConfigBase config)
+    {
+        var culture = CultureInfo.CreateSpecificCulture(config.Language == AppLanguage.Czech ? "cs" : "sk");
+        Thread.CurrentThread.CurrentUICulture = culture;
+        Thread.CurrentThread.CurrentCulture = culture;
+        CultureInfo.DefaultThreadCurrentCulture = culture;
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        return culture;
     }
 
     // subory, ktore boli pri spusteni poskodene a nahradili sa predvolenymi
