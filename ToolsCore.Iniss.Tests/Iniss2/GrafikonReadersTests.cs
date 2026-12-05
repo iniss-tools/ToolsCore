@@ -372,6 +372,29 @@ public class GrafikonReadersTests
         Assert.AreEqual(615, timetable.On(new DateOnly(2030, 1, 8)).Single().Minute);
     }
 
+    [TestMethod]
+    public void StationTimetable_ViacStanicZdielaVlakyAVarianty()
+    {
+        ReadGv($"""
+            <v o="2030-01-07" d="2030-01-13">
+              <v><z c="{Horany}" o="480" f="Z" dcv="1" /><z c="{Lipovec}" p="495" f="Z" /></v>
+            </v>
+            """);
+        Write(@"2030\Lipovec\PositionsDef.xml", """<POZICE><pos k="1" n="1" /></POZICE>""");
+        Write(@"2030\Horany\PositionsDef.xml", """<POZICE><pos k="2" n="2" /></POZICE>""");
+
+        var timetables = StationTimetable.ReadMany(_dataDir, Group, [Group.Items[1], Group.Items[0]]);
+
+        Assert.AreEqual((Horany, Lipovec), (timetables[0].Station.Station, timetables[1].Station.Station));
+        var (start, end) = (timetables[0].Calls.Single(), timetables[1].Calls.Single());
+        Assert.AreSame(start.Train, end.Train);
+        Assert.AreSame(start.Variant, end.Variant);
+        Assert.AreSame(timetables[0].Trains, timetables[1].Trains);
+        Assert.AreSame(start.Train, timetables[0].Trains.Single());
+        Assert.AreEqual((0, 1), (start.Index, end.Index));
+        Assert.AreEqual(("2", "1"), (timetables[0].Tracks.Single().Key, timetables[1].Tracks.Single().Key));
+    }
+
     private static readonly string MosTrainXml = $"""
         <v o="2030-01-07" d="2030-01-13">
           <v>

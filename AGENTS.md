@@ -72,7 +72,9 @@ v `ToolsCore.Iniss.Tests/Iniss2`.
     názov podmienky `c/@n`, príznaky slovami `StateNodeFlags`), skript hlásení `LogTextFile.ReadText`/`WriteText` (CP1250,
     konce riadkov ostanú);
   - výluky, odklony a spoločné hlásenia obsluhy `VylukyFile`, `OdklonyFile`, `ConstReportsFile` (`Merge` pridá len
-    hlásenia s novým vzorom a stanicami, čísla za najvyšším ako server), pohľad na stanicu `StationTimetable`.
+    hlásenia s novým vzorom a stanicami, čísla za najvyšším ako server), pohľad na stanicu `StationTimetable`
+    (`ReadMany` – viac staníc nad jedným pohľadom servera, zastavenia jedného vlaku majú spoločný `GvTrain`
+    a `GvVariant`).
 - `Tables/` – `CommLinesXml` (linky a presmerovanie na simulátor: mení len hodnotu `line`, pri sériovej linke aj
   `typ` na `TCP_CLIENT`, pôvodné v komentári; `Add` doplní linky s novým kľúčom a zvyšok súboru nechá po znakoch),
   `TablesFile` (podmienka `cond`, jas, `windef`), `TableCatalogFile` (`CatalogColumn.ContentFor` = obsah 3.39 → názov

@@ -16,6 +16,7 @@ public sealed class StationTimetable
         Group = group;
         Station = station;
         Tracks = tracks;
+        Trains = gv.Trains;
         _positions = positions;
         _ranges = gv.TrainRanges(station.Station);
         Calls = gv.Trains
@@ -47,6 +48,12 @@ public sealed class StationTimetable
     public IReadOnlyList<TrackDefinition> Tracks { get; }
 
     /// <summary>
+    /// Vlaky grafikonu tak, ako ich drzi server, v poradi suboru GV.XML. Stanice nacitane cez
+    /// <see cref="ReadMany(string, DirListGroup, IReadOnlyList{DirListItem})" /> maju spolocny zoznam.
+    /// </summary>
+    public IReadOnlyList<GvTrain> Trains { get; }
+
+    /// <summary>
     /// Nacita grafikon stanice.
     /// </summary>
     /// <param name="dataDir">priecinok dat servera</param>
@@ -70,8 +77,38 @@ public sealed class StationTimetable
     /// <param name="timetable">vlaky grafikonu tak, ako su v subore (<see cref="GvFile.Load" />)</param>
     public static StationTimetable Read(string dataDir, DirListGroup group, DirListItem station, GvFile timetable)
     {
-        ArgumentNullException.ThrowIfNull(group);
         ArgumentNullException.ThrowIfNull(station);
+
+        return ReadMany(dataDir, group, [station], timetable)[0];
+    }
+
+    /// <summary>
+    /// Nacita grafikony viacerych stanic nad jednym pohladom servera: zastavenia toho isteho vlaku maju vo vsetkych
+    /// staniciach rovnaky <see cref="GvTrain" /> aj <see cref="GvVariant" />, takze sa podla nich da vlak sledovat po trase.
+    /// </summary>
+    /// <param name="dataDir">priecinok dat servera</param>
+    /// <param name="group">grafikon</param>
+    /// <param name="stations">stanice grafikonu</param>
+    /// <returns>grafikony stanic v poradi <paramref name="stations" /></returns>
+    public static IReadOnlyList<StationTimetable> ReadMany(string dataDir, DirListGroup group, IReadOnlyList<DirListItem> stations)
+    {
+        ArgumentNullException.ThrowIfNull(group);
+
+        return ReadMany(dataDir, group, stations, GvFile.Load(Path.Combine(dataDir, group.Name)));
+    }
+
+    /// <summary>
+    /// Grafikony viacerych stanic z vlakov v pamati - pozri <see cref="ReadMany(string, DirListGroup, IReadOnlyList{DirListItem})" />.
+    /// </summary>
+    /// <param name="dataDir">priecinok dat servera</param>
+    /// <param name="group">grafikon</param>
+    /// <param name="stations">stanice grafikonu</param>
+    /// <param name="timetable">vlaky grafikonu tak, ako su v subore (<see cref="GvFile.Load" />)</param>
+    /// <returns>grafikony stanic v poradi <paramref name="stations" /></returns>
+    public static IReadOnlyList<StationTimetable> ReadMany(string dataDir, DirListGroup group, IReadOnlyList<DirListItem> stations, GvFile timetable)
+    {
+        ArgumentNullException.ThrowIfNull(group);
+        ArgumentNullException.ThrowIfNull(stations);
         ArgumentNullException.ThrowIfNull(timetable);
 
         var groupDir = Path.Combine(dataDir, group.Name);
@@ -79,6 +116,13 @@ public sealed class StationTimetable
         foreach (var item in group.Items)
             mos.TryAdd(item.Station, MosFile.Read(Path.Combine(groupDir, item.Directory)));
         var server = timetable.ForServer(group.Items.Select(item => item.Station).ToHashSet(), mos);
+
+        return stations.Select(station => Create(groupDir, group, station, server)).ToList();
+    }
+
+    private static StationTimetable Create(string groupDir, DirListGroup group, DirListItem station, GvFile server)
+    {
+        ArgumentNullException.ThrowIfNull(station);
 
         // PositionsDef.xml server v kazdej stanici nevyzaduje
         var stationDir = Path.Combine(groupDir, station.Directory);
