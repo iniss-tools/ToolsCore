@@ -402,4 +402,25 @@ Nainštalovaná verzia: {1}</value>
   <data name="Compare_ColumnNew" xml:space="preserve">
     <value>Teraz</value>
   </data>
+  <data name="Problems_Errors" xml:space="preserve">
+    <value>Chyby: {0}</value>
+  </data>
+  <data name="Problems_Warnings" xml:space="preserve">
+    <value>Upozornenia: {0}</value>
+  </data>
+  <data name="Problems_Infos" xml:space="preserve">
+    <value>Informácie: {0}</value>
+  </data>
+  <data name="Problems_Error" xml:space="preserve">
+    <value>Chyba</value>
+  </data>
+  <data name="Problems_Warning" xml:space="preserve">
+    <value>Upozornenie</value>
+  </data>
+  <data name="Problems_Info" xml:space="preserve">
+    <value>Informácia</value>
+  </data>
+  <data name="Problems_SearchHint" xml:space="preserve">
+    <value>Hľadať v problémoch</value>
+  </data>
 </root>

@@ -887,5 +887,68 @@ namespace ToolsCore.Properties {
                 return ResourceManager.GetString("Compare_ColumnNew", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chyby: {0}.
+        /// </summary>
+        internal static string Problems_Errors {
+            get {
+                return ResourceManager.GetString("Problems_Errors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upozornenia: {0}.
+        /// </summary>
+        internal static string Problems_Warnings {
+            get {
+                return ResourceManager.GetString("Problems_Warnings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informácie: {0}.
+        /// </summary>
+        internal static string Problems_Infos {
+            get {
+                return ResourceManager.GetString("Problems_Infos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chyba.
+        /// </summary>
+        internal static string Problems_Error {
+            get {
+                return ResourceManager.GetString("Problems_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upozornenie.
+        /// </summary>
+        internal static string Problems_Warning {
+            get {
+                return ResourceManager.GetString("Problems_Warning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informácia.
+        /// </summary>
+        internal static string Problems_Info {
+            get {
+                return ResourceManager.GetString("Problems_Info", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hľadať v problémoch.
+        /// </summary>
+        internal static string Problems_SearchHint {
+            get {
+                return ResourceManager.GetString("Problems_SearchHint", resourceCulture);
+            }
+        }
     }
 }

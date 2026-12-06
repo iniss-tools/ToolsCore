@@ -164,6 +164,18 @@ v procese programu (GVDEditor, GVXEditor); ostatné programy ho neodkazujú, aby
   dvojklik/Enter je udalosť `ItemActivated` s `CompareItem.Target`. Panel generuje `tools/gen_compareview.py`.
   Oba generátory používajú `formgen.py` z `GVXEditor/tools` – kým sa Designer.cs neupraví ručne, zmena patrí do
   generátora.
+- `Forms/Problems/ProblemsView` – panel Problémy GVDEditora, GVXEditora a RawBankEditora (ako Zoznam chýb vo
+  Visual Studiu): filtre závažnosti *Chyby: X* s oddeľovačmi, **Prejsť na miesto** a **Opraviť** s textom (zapína
+  `CanNavigate`/`CanFix`, stav `NavigateEnabled`/`FixEnabled`), ďalšie tlačidlá programu `AddAction`, priebeh, text stavu
+  a vpravo hľadanie `Forms/ToolStripSearchBox` (bez ohľadu na veľké písmená a diakritiku v kóde, popise, riešení
+  aj umiestnení, počty filtrov = nájdené riadky, Esc ho zruší). Stĺpce sú vo všetkých programoch rovnaké a pevné
+  v návrhu – ikona závažnosti (názov pre výber stĺpcov z `ToolTipText`), **Kód**, **Popis**, **Riešenie**,
+  **Umiestnenie**; program len dodá riadky `ShowProblems` s `IProblemRow` (`Severity`, `Key` – výber ostane na riadku
+  s rovnakým kľúčom, `Code` – stabilný identifikátor druhu v PascalCase z katalógu programu, uvádza ho aj dokumentácia
+  a MCP, `Description` bez miesta, `Solution`, `Location`); program bez riešení stĺpec skryje `HasSolution = false`.
+  Dvojklik/Enter prejde na miesto, bez neho opraví.
+  Tlačidlo obnovenia panel nemá, program ho obnovuje sám (návrat do programu zistí `Tools/AppActivation.IsReturn`
+  vo `WndProc`). Panel generuje `tools/gen_problemsview.py` (`formgen.py` z `GVXEditor/tools`).
 - `Forms/Calendar/` – okno dátumovej poznámky s kalendárom `FDateLimitEdit.SetDateLimit` a pruh dní variant
   `CalendarStrip` (`CalendarStripData`/`CalendarStripRow`); spoločné pre GVDEditor a GVXEditor.
 - `Utils` (dialógy, grafika, kôš, prvky), `FormUtils` a `ParseUtils`/`StringUtils`/`PathUtils` (Iniss) sú
